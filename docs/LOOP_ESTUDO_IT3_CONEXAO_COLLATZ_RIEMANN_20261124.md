@@ -69,3 +69,10 @@ Na rodada computacional determinística:
 Esta iteração confirma numericamente que:
 - A dinâmica de ramificação de Collatz ($3x+1$) possui uma assinatura oscilatória inerente cuja amplitude e fase são governadas diretamente pelos valores da **função zeta de Riemann $\zeta(s)$** na frequência complexa $s = 1 - i \frac{2\pi}{\log 3}$.
 - Esta é uma ponte analítica genuína entre as duas teorias, independente de suposições ad-hoc ou ajustes empíricos.
+
+---
+
+## Errata de Normalização (28/11/2026)
+Conforme apontado na auditoria registrada em `docs/LEITURA_ADRIAZOLA_20261124.md`, a expressão infinita escrita na §2.1 para $Q(e^{-s})$ com denominador constante $(1 - e^{-s})$ em cada fator diverge quando tomada sem renormalização. O produto infinito convergente para $s > 0$ é a forma normalizada pelo fator $(1 - e^{-s})^L$:
+$$\widetilde{Q}(e^{-s}) := \lim_{L \to \infty} (1 - e^{-s})^L Q_L(e^{-s}) = \prod_{i=0}^\infty \left(1 - e^{-2 \cdot 3^i s}\right)$$
+cujo logaritmo é exatamente $P(s) = \sum_{i=0}^\infty \log(1 - e^{-2 \cdot 3^i s})$ utilizado nos cálculos numéricos e na inversão de Mellin desta iteração e da Iteração 4 (`docs/LOOP_ESTUDO_IT4_COLLATZ_DISCRETO_ZETA_20261128.md`).

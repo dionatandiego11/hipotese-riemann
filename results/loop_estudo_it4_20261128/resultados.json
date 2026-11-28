@@ -1,0 +1,123 @@
+{
+  "discrete_crossover_s0_0.002": [
+    {
+      "level_L": 4,
+      "max_cost_K": 76,
+      "lambda_cutoff_2_3L_s0": 0.324,
+      "c1_num_abs": "2.077834955005e-01",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "1.983995e+03"
+    },
+    {
+      "level_L": 5,
+      "max_cost_K": 237,
+      "lambda_cutoff_2_3L_s0": 0.972,
+      "c1_num_abs": "7.762236633778e-02",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "7.405963e+02"
+    },
+    {
+      "level_L": 6,
+      "max_cost_K": 722,
+      "lambda_cutoff_2_3L_s0": 2.916,
+      "c1_num_abs": "8.774333011334e-03",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "8.282946e+01"
+    },
+    {
+      "level_L": 7,
+      "max_cost_K": 2179,
+      "lambda_cutoff_2_3L_s0": 8.748,
+      "c1_num_abs": "1.195088702752e-04",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "1.488162e-01"
+    },
+    {
+      "level_L": 8,
+      "max_cost_K": 6552,
+      "lambda_cutoff_2_3L_s0": 26.244,
+      "c1_num_abs": "1.046862327442e-04",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "1.928144e-09"
+    },
+    {
+      "level_L": 9,
+      "max_cost_K": 19673,
+      "lambda_cutoff_2_3L_s0": 78.732,
+      "c1_num_abs": "1.046862325820e-04",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "5.173896e-12"
+    },
+    {
+      "level_L": 10,
+      "max_cost_K": 59038,
+      "lambda_cutoff_2_3L_s0": 236.196,
+      "c1_num_abs": "1.046862325821e-04",
+      "c1_theo_abs": "1.046862325824e-04",
+      "relative_error": "3.273329e-12"
+    }
+  ],
+  "residue_asymmetry_L5": [
+    {
+      "R": 1,
+      "modulus": 3,
+      "s": 0.1,
+      "max_unit_rel_dev": "4.99583750e-02",
+      "tanh_s_half": "4.99583750e-02",
+      "tanh_error": "2.7756e-16"
+    },
+    {
+      "R": 1,
+      "modulus": 3,
+      "s": 0.02,
+      "max_unit_rel_dev": "9.99966668e-03",
+      "tanh_s_half": "9.99966668e-03",
+      "tanh_error": "2.4633e-16"
+    },
+    {
+      "R": 1,
+      "modulus": 3,
+      "s": 0.005,
+      "max_unit_rel_dev": "2.49999479e-03",
+      "tanh_s_half": "2.49999479e-03",
+      "tanh_error": "5.7376e-16"
+    },
+    {
+      "R": 2,
+      "modulus": 9,
+      "s": 0.1,
+      "max_unit_rel_dev": "1.51715007e-01"
+    },
+    {
+      "R": 2,
+      "modulus": 9,
+      "s": 0.02,
+      "max_unit_rel_dev": "3.01203248e-02"
+    },
+    {
+      "R": 2,
+      "modulus": 9,
+      "s": 0.005,
+      "max_unit_rel_dev": "7.50813016e-03"
+    },
+    {
+      "R": 3,
+      "modulus": 27,
+      "s": 0.1,
+      "max_unit_rel_dev": "1.56322524e-01"
+    },
+    {
+      "R": 3,
+      "modulus": 27,
+      "s": 0.02,
+      "max_unit_rel_dev": "3.01664414e-02"
+    },
+    {
+      "R": 3,
+      "modulus": 27,
+      "s": 0.005,
+      "max_unit_rel_dev": "7.50887316e-03"
+    }
+  ],
+  "conclusion": "Discrete finite integer cost counts exhibit sharp doubly-exponential crossover at 2*3^L*s0 > 20, matching Riemann zeta c1 to < 5e-10 in float64 (6e-12 in mpmath); mod-3 asymmetry matches tanh(s/2) exactly"
+}

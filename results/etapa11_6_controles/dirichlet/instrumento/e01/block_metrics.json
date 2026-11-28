@@ -1,0 +1,289 @@
+{
+  "block": {
+    "name": "e01",
+    "first_index": 1,
+    "last_index": 3000
+  },
+  "protocol_version": "ctrl-dirichlet-v1",
+  "character": {
+    "name": "chi_m4",
+    "q": 4,
+    "kappa": 1
+  },
+  "instrument": {
+    "A": 6.020948905,
+    "B": 2891.346198958,
+    "E_c": 1448.6835739315,
+    "L": 2885.325250053,
+    "t_min": 0.5,
+    "t_max": 4.999538359053748,
+    "dt": 0.0005444087548764366,
+    "n_t": 8266,
+    "density": "chi_q4",
+    "quadrature": {
+      "panel_length": 0.5,
+      "order": 8
+    },
+    "window": "hann",
+    "response": {
+      "window": "hann",
+      "gain_W0": 1442.6626250265,
+      "fwhm": 0.0043552700390114924,
+      "fwhm_in_units_2pi_over_L": 2.0000000000000004,
+      "first_null_offset": 0.004355270039011492,
+      "first_null_in_units_2pi_over_L": 2.0,
+      "sidelobe_level_db": -31.467307895303144,
+      "reference_resolution_2pi_over_L": 0.002177635019505746
+    }
+  },
+  "instrument_diagnostics": {
+    "n_t": 8266,
+    "dt": 0.0005444087548764366,
+    "points_per_fwhm": 8.0,
+    "max_abs_F": 168.83653544558666,
+    "nufft_vs_direct_max_abs_error": 2.8110413497422e-10,
+    "quadrature_halving_max_abs_change": 2.543982171938367e-10,
+    "density_chi_vs_theta_chi_max_abs_change": 1.7247109020838158e-09,
+    "quadrature_nodes": 46168
+  },
+  "synthetic_calibration": {
+    "n_isolated_lines": 66,
+    "matching_tolerance": 0.0007882480780475687,
+    "matching_tolerance_fwhm": 0.1809871881621549,
+    "matching_tolerance_quantile": 0.99,
+    "recovery_curve": [
+      {
+        "z_true_low": 1.6704794892068995,
+        "z_true_high": 2.5057192338103493,
+        "n": 19,
+        "recovery_rate": 0.05263157894736842,
+        "median_abs_error_detected": 0.00019759384960971182
+      },
+      {
+        "z_true_low": 2.5057192338103493,
+        "z_true_high": 3.340958978413799,
+        "n": 13,
+        "recovery_rate": 0.46153846153846156,
+        "median_abs_error_detected": 0.00018161712130004837
+      },
+      {
+        "z_true_low": 3.340958978413799,
+        "z_true_high": 4.176198723017249,
+        "n": 14,
+        "recovery_rate": 0.6428571428571429,
+        "median_abs_error_detected": 0.00020150356839021555
+      },
+      {
+        "z_true_low": 4.176198723017249,
+        "z_true_high": 5.011438467620699,
+        "n": 7,
+        "recovery_rate": 1.0,
+        "median_abs_error_detected": 0.00011779093833164112
+      },
+      {
+        "z_true_low": 5.011438467620699,
+        "z_true_high": 6.681917956827598,
+        "n": 8,
+        "recovery_rate": 1.0,
+        "median_abs_error_detected": 0.0002057799211945266
+      },
+      {
+        "z_true_low": 6.681917956827598,
+        "z_true_high": 10.022876935241397,
+        "n": 5,
+        "recovery_rate": 1.0,
+        "median_abs_error_detected": 0.00010100869851381589
+      }
+    ],
+    "pair_resolution_curve": [],
+    "resolution_separation_fwhm": 2.0,
+    "resolution_separation": 0.008710540078022985,
+    "resolution_separation_status": "n\u00e3o atingiu a meta; usada a maior separa\u00e7\u00e3o testada"
+  },
+  "freeze": {
+    "blind_peaks_sha256": "fce3374703498e6b1d8876d05652c7ee8bbe5e87508bd24a8e7a417408fd3d2f",
+    "nulls_npz_sha256": "ea11afcf904551b7b57f9fb02305045018d2790213221fe64d3532b6f977c931",
+    "frozen_before_arithmetic": true,
+    "n_candidates": 35,
+    "n_detected_primary": 31
+  },
+  "null_summary": {
+    "shuffle": {
+      "threshold_z": 3.340958978413799,
+      "threshold_interval": {
+        "B": 9999,
+        "alpha": 0.05,
+        "confidence_requested": 0.95,
+        "coverage_exact": 0.9515300454216167,
+        "order_low": 9456,
+        "order_high": 9542,
+        "z_low": 3.3197871563573313,
+        "z_high": 3.340958978413799,
+        "point_threshold": 3.33096186938028
+      }
+    },
+    "gue": {
+      "threshold_z": 3.535756638750289,
+      "threshold_interval": {
+        "B": 199,
+        "alpha": 0.05,
+        "confidence_requested": 0.95,
+        "coverage_exact": 0.9677995467458493,
+        "order_low": 183,
+        "order_high": 196,
+        "z_low": 3.2077564663622313,
+        "z_high": 3.535756638750289,
+        "point_threshold": 3.3066232575350534
+      }
+    }
+  },
+  "arithmetic": {
+    "catalog_size": 47,
+    "catalog_primitive": 34,
+    "catalog_repetitions": 13,
+    "catalog_resolved": 45,
+    "matching_tolerance": 0.0007882480780475687,
+    "detected_peaks_primary": 31,
+    "matched_S": 31,
+    "unmatched_detections": 0,
+    "score_calibration_set": "independente do conjunto de limiar",
+    "B_score": 9999,
+    "null_S_mean": 0.0007000700070007,
+    "null_S_max": 1,
+    "null_detections_mean": 0.04780478047804781,
+    "p_value_global_mc": 0.0001,
+    "p_value_floor": 0.0001,
+    "inconclusive_candidates": 2,
+    "inconclusive_matching_catalog": 2,
+    "matched_S_including_inconclusive": 33,
+    "p_value_global_mc_including_inconclusive": 0.0001,
+    "threshold_interval": {
+      "B": 9999,
+      "alpha": 0.05,
+      "confidence_requested": 0.95,
+      "coverage_exact": 0.9515300454216167,
+      "order_low": 9456,
+      "order_high": 9542,
+      "z_low": 3.3197871563573313,
+      "z_high": 3.340958978413799,
+      "point_threshold": 3.33096186938028
+    },
+    "predicted_detectable": 33,
+    "clearly_detectable": 18,
+    "recovery_among_clearly_detectable": 1.0,
+    "clear_margin": 1.5,
+    "recovery_among_predicted_detectable": 0.9393939393939394,
+    "coefficient_agreement": {
+      "estimator": "band_conjugate",
+      "eligible_rule": "resolvida e claramente detect\u00e1vel (z previsto >= margem x limite superior)",
+      "n_eligible": 18,
+      "ratio_tolerance": 1e-06,
+      "fraction_within_tolerance": 1.0,
+      "median_abs_ratio_minus_1": 1.3792589292904722e-10,
+      "max_abs_ratio_minus_1": 6.805491725714319e-10
+    },
+    "detected_but_predicted_undetectable": 0,
+    "missed_predicted_detectable": [
+      [
+        127,
+        1
+      ],
+      [
+        131,
+        1
+      ]
+    ],
+    "targeted_fit": {
+      "primary_estimator": "band_conjugate",
+      "variants": {
+        "band_conjugate": {
+          "resolved_and_detectable": {
+            "n_lines": 18,
+            "median_abs_ratio_minus_1": 1.3792589292904722e-10,
+            "max_abs_ratio_minus_1": 6.805491725714319e-10,
+            "median_abs_phase_error_rad": 9.05596942266873e-11,
+            "median_abs_ratio_minus_1_repetitions": 3.355022926143647e-10,
+            "fit_residual_rms": 9.17939485648356e-05,
+            "design_condition_number": 1.0002548852365905
+          },
+          "all_catalog_lines": {
+            "n_lines": 47,
+            "median_abs_ratio_minus_1": 7.651437261557703e-10,
+            "max_abs_ratio_minus_1": Infinity,
+            "median_abs_phase_error_rad": 5.470729227210221e-10,
+            "median_abs_ratio_minus_1_repetitions": 1.1384700271399595e-07,
+            "fit_residual_rms": 9.17939485648356e-05,
+            "design_condition_number": 1.0002548852365905
+          }
+        },
+        "band_no_conjugate": {
+          "resolved_and_detectable": {
+            "n_lines": 18,
+            "median_abs_ratio_minus_1": 1.3486628480663398e-10,
+            "max_abs_ratio_minus_1": 6.799598661899608e-10,
+            "median_abs_phase_error_rad": 9.453781553600588e-11,
+            "median_abs_ratio_minus_1_repetitions": 3.489185607108425e-10,
+            "fit_residual_rms": 9.179449874088345e-05,
+            "design_condition_number": 1.000254885235976
+          },
+          "all_catalog_lines": {
+            "n_lines": 47,
+            "median_abs_ratio_minus_1": 7.624572084807824e-10,
+            "max_abs_ratio_minus_1": Infinity,
+            "median_abs_phase_error_rad": 5.453397365174041e-10,
+            "median_abs_ratio_minus_1_repetitions": 1.1385661613516618e-07,
+            "fit_residual_rms": 9.179449874088345e-05,
+            "design_condition_number": 1.000254885235976
+          }
+        },
+        "centers_conjugate": {
+          "resolved_and_detectable": {
+            "n_lines": 18,
+            "median_abs_ratio_minus_1": 7.070455332325309e-10,
+            "max_abs_ratio_minus_1": 7.809510149670018e-09,
+            "median_abs_phase_error_rad": 3.8855766149222723e-10,
+            "median_abs_ratio_minus_1_repetitions": 5.572353689586862e-10,
+            "fit_residual_rms": 2.6231417732659305e-13,
+            "design_condition_number": 1.0141887989638978
+          },
+          "all_catalog_lines": {
+            "n_lines": 47,
+            "median_abs_ratio_minus_1": 7.809510149670018e-09,
+            "max_abs_ratio_minus_1": Infinity,
+            "median_abs_phase_error_rad": 8.933684163807992e-09,
+            "median_abs_ratio_minus_1_repetitions": 1.6782166849527158e-06,
+            "fit_residual_rms": 2.6231417732659305e-13,
+            "design_condition_number": 1.0141887989638978
+          }
+        }
+      },
+      "max_abs_difference_between_variants_ratio_selected": 7.129550283480057e-09
+    },
+    "phase_coherence": {
+      "n_lines": 18,
+      "R_observed": 0.9999999996770387,
+      "R_null_q95": 0.4013093477873108,
+      "p_value_R": 0.001,
+      "Q_observed": 0.9999999996770161,
+      "Q_null_q95": 0.2900163763872332,
+      "p_value_Q": 0.001,
+      "B": 999,
+      "note": "R mede alinhamento (invariante a rota\u00e7\u00e3o comum); Q testa tamb\u00e9m o sinal absoluto. Controle preserva |F|."
+    },
+    "precision_sensitivity": {
+      "perturbation_half_width": 1e-09,
+      "realizations": 20,
+      "estimator": "band_conjugate",
+      "median_abs_ratio_change_selected_lines": 1.964817752941883e-10,
+      "max_abs_ratio_change_selected_lines": 1.212665301508764e-09,
+      "note": "Sensibilidade a perturba\u00e7\u00f5es uniformes; n\u00e3o \u00e9 intervalo de confian\u00e7a nem limite para erros de janela, modelo ou truncamento."
+    }
+  },
+  "timings_seconds": {
+    "instrument": 1.2997384080001666,
+    "null_shuffle": 171.5568521680002,
+    "null_gue": 96.09427547299993,
+    "synthetic": 26.160244173999672,
+    "arithmetic": 75.15129830800015
+  }
+}

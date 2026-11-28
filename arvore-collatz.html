@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Árvore Inversa de Collatz · Faixa Central vs Cobertura</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #09111b;
+      --card: #111f2f;
+      --card-border: #274059;
+      --border: #274059;
+      --foreground: #e7eef6;
+      --muted-foreground: #a4b7ca;
+      --primary: #7bd5ff;
+      --primary-foreground: #09111b;
+      --success: #82dcb4;
+      --warning: #ffd184;
+      --error: #ff9baf;
+      --accent: #c6b5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--background);
+      color: var(--foreground);
+      font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hdr { margin-bottom: 16px; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; }
+    .hdr h1 { margin: 0 0 4px; font-size: 22px; }
+    .hdr p { margin: 0; color: var(--muted-foreground); font-size: 13.5px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--card-border); font-size: 13px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font: inherit;
+    }
+    button:hover { border-color: var(--primary); }
+    button.primary { background: var(--primary); color: var(--primary-foreground); font-weight: 600; border-color: var(--primary); }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); }
+    .slider-wrap input { width: 130px; accent-color: var(--primary); cursor: pointer; }
+    .kpis { display: flex; gap: 14px; font-family: ui-monospace, monospace; }
+    .grid { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; margin-top: 14px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .lbl-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted-foreground); margin-bottom: 4px; }
+    .pill { padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+    canvas { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card); }
+    #cv-tree { height: 340px; }
+    #cv-grid { height: 190px; }
+    #cv-curve { height: 125px; }
+    .caption {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--card-border);
+      font-size: 13.5px; color: var(--muted-foreground);
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <h1>Collatz e Árvores Inversas · Faixa Central vs Cobertura</h1>
+      <p>Contagens exatas de predecessores (<code>collatz/cost_residues.py</code>) para n = 4 passos nas 54 classes unidades módulo 3⁴ = 81.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btn-play" type="button" class="primary">Pausar</button>
+        <button id="btn-central" type="button">Faixa central (S=8)</button>
+        <button id="btn-edge" type="button">Quase coberto (S=15)</button>
+        <button id="btn-cover" type="button">Cobertura 100% (S=16)</button>
+      </div>
+
+      <label class="slider-wrap">
+        <span>Custo S (n=4):</span>
+        <input id="slider-s" type="range" min="4" max="20" value="8" />
+        <strong id="readout-s" style="font-family:ui-monospace,monospace;color:var(--foreground)">S = 8 (2n)</strong>
+      </label>
+
+      <div class="kpis">
+        <span>Caminhos: <strong id="kpi-total">25</strong></span>
+        <span>Classes: <strong id="kpi-cov">23/54</strong></span>
+        <span>Mín/Máx: <strong id="kpi-minmax">0 / 2</strong></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <div>
+          <div class="lbl-row">
+            <span>Árvore inversa J_e(x) = (2^e x − 1)/3</span>
+            <span style="font-family:ui-monospace,monospace">n = 4 passos</span>
+          </div>
+          <canvas id="cv-tree"></canvas>
+        </div>
+      </div>
+
+      <div class="col">
+        <div>
+          <div class="lbl-row">
+            <span>54 classes unidades mod 3⁴ = 81 (contagem exata por classe)</span>
+            <span id="regime-pill" class="pill">Faixa central aberta</span>
+          </div>
+          <canvas id="cv-grid"></canvas>
+        </div>
+        <div>
+          <div class="lbl-row">
+            <span>Cobertura das 54 classes conforme o custo S</span>
+            <span style="font-family:ui-monospace,monospace">3n+4 = 16 · 2n = 8</span>
+          </div>
+          <canvas id="cv-curve"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="caption" class="caption"></div>
+  </div>
+
+  <script>
+    const ROWS = [
+      {"S":4,"total":1,"cov":1,"min":0,"max":1,"vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]},
+      {"S":5,"total":4,"cov":4,"min":0,"max":1,"vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0]},
+      {"S":6,"total":9,"cov":9,"min":0,"max":1,"vals":[0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0]},
+      {"S":7,"total":16,"cov":16,"min":0,"max":1,"vals":[0,1,0,1,0,1,1,0,1,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0]},
+      {"S":8,"total":25,"cov":23,"min":0,"max":2,"vals":[1,1,1,1,0,1,0,1,0,1,0,2,1,0,1,0,0,0,1,1,0,0,0,0,1,1,0,0,1,0,0,2,1,0,0,1,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0]},
+      {"S":9,"total":36,"cov":30,"min":0,"max":2,"vals":[1,1,1,0,1,0,0,2,0,1,0,1,1,0,0,0,0,0,0,2,1,1,0,1,0,0,0,1,1,1,1,1,2,1,0,1,1,0,0,1,0,2,2,2,1,0,1,0,1,1,0,0,0,1]},
+      {"S":10,"total":48,"cov":38,"min":0,"max":3,"vals":[1,2,0,0,1,0,0,1,0,0,1,0,0,1,1,1,1,1,0,1,2,2,0,3,1,1,1,1,0,2,2,1,1,1,0,1,2,1,1,0,1,1,1,2,1,1,1,1,2,1,0,1,0,0]},
+      {"S":11,"total":60,"cov":44,"min":0,"max":3,"vals":[2,1,0,0,0,1,1,1,1,0,2,0,1,1,2,2,1,1,1,1,1,1,1,2,1,2,0,1,0,2,1,1,0,0,1,1,1,3,3,1,1,1,1,1,1,2,0,2,2,2,1,2,1,1]},
+      {"S":12,"total":72,"cov":48,"min":0,"max":3,"vals":[1,1,1,1,0,3,1,3,1,1,1,2,2,1,2,1,0,1,3,3,1,1,2,0,2,2,1,2,0,1,1,1,0,1,2,1,1,2,2,1,1,1,1,0,1,1,1,1,1,2,2,2,2,3]},
+      {"S":13,"total":84,"cov":50,"min":0,"max":3,"vals":[1,2,3,1,1,2,1,3,1,3,1,3,2,3,1,1,1,3,2,3,1,1,1,1,2,2,3,1,1,0,3,1,2,2,1,0,3,1,0,2,2,1,1,1,1,1,1,2,0,1,1,1,2,3]},
+      {"S":14,"total":96,"cov":51,"min":0,"max":4,"vals":[2,3,2,1,3,1,3,2,3,2,1,1,2,4,0,3,2,2,1,1,1,1,1,2,1,1,3,1,1,1,3,1,3,2,1,2,3,2,1,2,1,2,1,3,0,3,2,4,1,2,2,0,1,2]},
+      {"S":15,"total":108,"cov":53,"min":0,"max":4,"vals":[3,2,1,3,2,2,4,1,2,1,1,2,1,3,1,3,2,2,2,1,2,1,3,3,2,3,2,2,1,3,2,4,1,2,3,3,1,3,2,1,1,1,1,3,2,3,2,2,3,1,4,1,0,1]},
+      {"S":16,"total":120,"cov":54,"min":1,"max":5,"vals":[2,1,2,4,1,3,3,1,2,2,1,4,3,2,3,2,2,4,3,3,1,1,3,2,1,5,1,3,3,3,1,3,2,1,3,2,1,3,3,2,2,1,4,2,3,1,1,1,3,3,2,3,1,1]},
+      {"S":17,"total":132,"cov":54,"min":1,"max":5,"vals":[1,3,3,3,2,2,2,3,4,3,1,4,5,2,3,1,1,3,3,4,1,4,1,2,3,2,1,2,4,2,1,2,4,3,2,3,3,1,2,1,3,3,3,4,2,1,2,2,2,4,1,3,3,2]},
+      {"S":18,"total":144,"cov":54,"min":1,"max":5,"vals":[3,4,2,2,3,1,2,3,3,3,4,2,2,2,2,1,3,2,1,3,3,3,1,3,4,2,2,1,3,2,3,5,4,5,1,3,4,1,2,3,2,5,2,5,3,3,1,4,4,2,2,2,3,3]},
+      {"S":19,"total":156,"cov":54,"min":1,"max":5,"vals":[4,2,1,2,3,4,2,3,2,1,3,1,2,2,2,3,5,1,1,3,5,2,3,2,2,3,3,3,2,4,3,5,2,2,1,4,3,4,3,4,1,4,5,4,3,4,3,3,5,3,4,4,2,4]},
+      {"S":20,"total":168,"cov":54,"min":1,"max":6,"vals":[2,2,4,2,1,4,2,3,1,1,2,3,3,4,4,3,2,2,4,3,4,5,4,4,3,5,4,4,2,5,3,3,1,2,3,5,3,6,2,2,3,2,5,2,4,3,4,1,4,3,3,5,4,3]}
+    ];
+
+    const treeNodes = [];
+    const treeEdges = [];
+    (function buildTree() {
+      const root = { id: 0, lvl: 0, x: 0.5, y: 0.11, cost: 0, e: 0 };
+      treeNodes.push(root);
+      let nextId = 1;
+      function expand(parent, lvl, xMin, xMax, accCost) {
+        if (lvl >= 4) return;
+        const branches = lvl === 0 ? [1, 2, 3] : (lvl <= 2 ? [1, 2, 3] : [1, 2]);
+        const span = xMax - xMin;
+        branches.forEach((e, idx) => {
+          const cx = xMin + span * ((idx + 0.5) / branches.length);
+          const cy = 0.11 + (lvl + 1) * 0.21;
+          const nc = accCost + e;
+          const node = { id: nextId++, lvl: lvl + 1, x: cx, y: cy, cost: nc, e };
+          treeNodes.push(node);
+          treeEdges.push({ from: parent, to: node, e, cost: nc });
+          expand(node, lvl + 1, xMin + span * (idx / branches.length), xMin + span * ((idx + 1) / branches.length), nc);
+        });
+      }
+      expand(root, 0, 0.04, 0.96, 0);
+    })();
+
+    let currentS = 8;
+    let playing = true;
+    let phase = 0;
+    let lastTick = performance.now();
+    let autoStepAccum = 0;
+
+    const slider = document.getElementById('slider-s');
+    const btnPlay = document.getElementById('btn-play');
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+    function themePalette() {
+      return {
+        fg: css('--foreground'),
+        muted: css('--muted-foreground'),
+        card: css('--card'),
+        border: css('--card-border'),
+        primary: css('--primary'),
+        success: css('--success'),
+        warning: css('--warning'),
+        error: css('--error')
+      };
+    }
+
+    function setupCanvas(cv) {
+      const dpr = window.devicePixelRatio || 1;
+      const r = cv.getBoundingClientRect();
+      const w = Math.max(100, Math.round(r.width));
+      const h = Math.max(60, Math.round(r.height));
+      if (cv.width !== w * dpr || cv.height !== h * dpr) {
+        cv.width = w * dpr;
+        cv.height = h * dpr;
+      }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function updateReadout() {
+      const row = ROWS[currentS - 4];
+      slider.value = String(currentS);
+      const tag = currentS === 8 ? ' (faixa central 2n)' : (currentS >= 16 ? ' (cobertura ≥ 3n+4)' : '');
+      document.getElementById('readout-s').textContent = `S = ${currentS}${tag}`;
+      document.getElementById('kpi-total').textContent = String(row.total);
+      document.getElementById('kpi-cov').textContent = `${row.cov}/54`;
+      document.getElementById('kpi-minmax').textContent = `${row.min} / ${row.max}`;
+
+      const pill = document.getElementById('regime-pill');
+      const cap = document.getElementById('caption');
+      if (currentS < 8) {
+        pill.textContent = 'Sub-central (S < 2n)';
+        pill.style.background = 'rgba(255,155,175,0.18)';
+        pill.style.color = 'var(--error)';
+        cap.innerHTML = `<strong>S = ${currentS} (&lt; 2n):</strong> apenas ${row.total} caminhos chegam a ${row.cov} de 54 classes. A maioria dos resíduos mod 81 permanece inacessível.`;
+      } else if (currentS <= 15) {
+        const empty = 54 - row.cov;
+        pill.textContent = currentS === 8 ? 'Faixa central (S = 2n)' : 'Transição com buracos';
+        pill.style.background = 'rgba(255,209,132,0.18)';
+        pill.style.color = 'var(--warning)';
+        cap.innerHTML = currentS === 8
+          ? `<strong>Obstáculo na faixa central (S = 2n = 8):</strong> há 25 caminhos, mas só <strong>23/54</strong> classes recebem algum caminho (<strong>31 vazias</strong>; algumas já recebem 2). O problema aberto é reduzir o custo até aqui e controlar essa distribuição.`
+          : `<strong>Caminho até a cobertura (S = ${currentS}):</strong> ${row.total} caminhos alcançam ${row.cov}/54 classes, mas ainda restam <strong>${empty} classe(s) vazia(s)</strong> (máx. por classe = ${row.max}).`;
+      } else {
+        const mean = (row.total / 54).toFixed(2);
+        const ratio = (row.min / (row.total / 54)).toFixed(3);
+        pill.textContent = 'Cobertura 100% (54/54)';
+        pill.style.background = 'rgba(130,220,180,0.18)';
+        pill.style.color = 'var(--success)';
+        cap.innerHTML = `<strong>Fora da faixa central (S = ${currentS} ≥ 3n+4):</strong> todas as <strong>54/54</strong> classes são atingidas (mín = ${row.min}, máx = ${row.max}, média = ${mean}, mín/média = ${ratio}). O teorema garante cobertura para S ≥ 3n+7; trazer isso para S ≈ 2n é o alvo aberto.`;
+      }
+    }
+
+    function drawTree(pal) {
+      const { ctx, w, h } = setupCanvas(document.getElementById('cv-tree'));
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.font = '11px ui-monospace, monospace';
+      for (let l = 0; l <= 4; l++) {
+        const y = (0.11 + l * 0.21) * h;
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 0.7;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(8, y);
+        ctx.lineTo(w - 8, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText(l === 0 ? 'raiz' : `p${l}`, 8, y - 5);
+      }
+
+      treeEdges.forEach((ed, idx) => {
+        const x1 = ed.from.x * w, y1 = ed.from.y * h;
+        const x2 = ed.to.x * w, y2 = ed.to.y * h;
+        const maxPrefixCost = ed.to.lvl === 4 ? currentS - 3 : currentS - (4 - ed.to.lvl);
+        const active = ed.cost <= maxPrefixCost && (currentS >= 8 || ed.e <= 2) && (currentS >= 5 || ed.e === 1);
+        const expensive = ed.e === 3;
+        ctx.strokeStyle = active ? (expensive && currentS < 16 ? pal.warning : pal.success) : pal.border;
+        ctx.globalAlpha = active ? 0.85 : 0.35;
+        ctx.lineWidth = active ? 1.8 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        if (active) {
+          const t = (phase * 0.9 + idx * 0.13) % 1;
+          const px = x1 + (x2 - x1) * t;
+          const py = y1 + (y2 - y1) * t;
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = expensive && currentS < 16 ? pal.warning : pal.primary;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      ctx.globalAlpha = 1;
+      treeNodes.forEach(nd => {
+        const nx = nd.x * w, ny = nd.y * h;
+        const maxPrefixCost = nd.lvl === 4 ? currentS - 3 : currentS - (4 - nd.lvl);
+        const active = nd.lvl === 0 || (nd.cost <= maxPrefixCost && (currentS >= 8 || nd.e <= 2) && (currentS >= 5 || nd.e === 1));
+        ctx.fillStyle = nd.lvl === 0 ? pal.primary : (active ? pal.success : pal.card);
+        ctx.strokeStyle = active ? pal.primary : pal.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(nx, ny, nd.lvl === 0 ? 6 : (nd.lvl === 4 ? 3.4 : 4), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Folhas chegam às 54 classes mod 81 com custo S = Σ e_j', w / 2, h - 8);
+    }
+
+    function drawGrid(pal) {
+      const { ctx, w, h } = setupCanvas(document.getElementById('cv-grid'));
+      ctx.clearRect(0, 0, w, h);
+      const row = ROWS[currentS - 4];
+      const cols = 9, rows = 6;
+      const padX = 10, padY = 10, gap = 5;
+      const cw = (w - padX * 2 - gap * (cols - 1)) / cols;
+      const ch = (h - padY * 2 - gap * (rows - 1)) / rows;
+
+      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      row.vals.forEach((cnt, idx) => {
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const x = padX + c * (cw + gap);
+        const y = padY + r * (ch + gap);
+
+        if (cnt === 0) {
+          ctx.fillStyle = pal.card;
+          ctx.strokeStyle = pal.error;
+          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.roundRect(x, y, cw, ch, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 0.85;
+          ctx.fillStyle = pal.error;
+          ctx.fillText('0', x + cw / 2, y + ch / 2);
+        } else {
+          const alpha = Math.min(0.92, 0.28 + cnt * 0.14);
+          const col = currentS >= 16 ? pal.success : (cnt >= 2 ? pal.primary : pal.warning);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.roundRect(x, y, cw, ch, 5);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = pal.fg;
+          ctx.fillText(String(cnt), x + cw / 2, y + ch / 2);
+        }
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawCurve(pal) {
+      const { ctx, w, h } = setupCanvas(document.getElementById('cv-curve'));
+      ctx.clearRect(0, 0, w, h);
+      const padL = 34, padR = 16, padT = 14, padB = 24;
+      const gw = w - padL - padR;
+      const gh = h - padT - padB;
+      const xOf = s => padL + ((s - 4) / 16) * gw;
+      const yOf = cov => padT + (1 - cov / 54) * gh;
+
+      ctx.fillStyle = pal.warning;
+      ctx.globalAlpha = 0.14;
+      ctx.fillRect(xOf(7), padT, xOf(9) - xOf(7), gh);
+
+      ctx.fillStyle = pal.success;
+      ctx.fillRect(xOf(16), padT, xOf(20) - xOf(16), gh);
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + gh);
+      ctx.lineTo(w - padR, padT + gh);
+      ctx.stroke();
+
+      ctx.strokeStyle = pal.primary;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ROWS.forEach((r, i) => {
+        const x = xOf(r.S), y = yOf(r.cov);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      const cur = ROWS[currentS - 4];
+      const cx = xOf(cur.S), cy = yOf(cur.cov);
+      ctx.strokeStyle = pal.fg;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath();
+      ctx.moveTo(cx, padT);
+      ctx.lineTo(cx, padT + gh);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = currentS >= 16 ? pal.success : (currentS === 8 ? pal.warning : pal.primary);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('54', padL - 6, padT + 6);
+      ctx.fillText('0', padL - 6, padT + gh);
+      ctx.textAlign = 'center';
+      [4, 8, 12, 16, 20].forEach(s => ctx.fillText(`S=${s}`, xOf(s), h - 6));
+    }
+
+    function drawAll() {
+      const pal = themePalette();
+      drawTree(pal);
+      drawGrid(pal);
+      drawCurve(pal);
+    }
+
+    function animate(now) {
+      const dt = Math.min(0.05, (now - lastTick) / 1000);
+      lastTick = now;
+      phase += dt;
+      if (playing) {
+        autoStepAccum += dt;
+        if (autoStepAccum >= 1.15) {
+          autoStepAccum = 0;
+          currentS = currentS >= 20 ? 4 : currentS + 1;
+          updateReadout();
+        }
+      }
+      drawAll();
+      requestAnimationFrame(animate);
+    }
+
+    btnPlay.onclick = () => {
+      playing = !playing;
+      btnPlay.textContent = playing ? 'Pausar' : 'Reproduzir';
+    };
+    slider.oninput = () => {
+      playing = false;
+      btnPlay.textContent = 'Reproduzir';
+      currentS = Number(slider.value);
+      updateReadout();
+      drawAll();
+    };
+    document.getElementById('btn-central').onclick = () => {
+      playing = false; btnPlay.textContent = 'Reproduzir'; currentS = 8; updateReadout(); drawAll();
+    };
+    document.getElementById('btn-edge').onclick = () => {
+      playing = false; btnPlay.textContent = 'Reproduzir'; currentS = 15; updateReadout(); drawAll();
+    };
+    document.getElementById('btn-cover').onclick = () => {
+      playing = false; btnPlay.textContent = 'Reproduzir'; currentS = 16; updateReadout(); drawAll();
+    };
+
+    window.addEventListener('resize', drawAll);
+    updateReadout();
+    drawAll();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

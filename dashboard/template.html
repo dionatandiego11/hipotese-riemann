@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas da Pesquisa · Riemann, Collatz e Operadores</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09111b;
+      --bg-soft: #0e1927;
+      --panel: #111f2f;
+      --panel-2: #16283c;
+      --line: #274059;
+      --line-strong: #395c7e;
+      --text: #e7eef6;
+      --muted: #a4b7ca;
+      --blue: #7bd5ff;
+      --green: #82dcb4;
+      --red: #ff9baf;
+      --violet: #c6b5ff;
+      --amber: #ffd184;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--amber);
+      color: #09111b;
+      font-weight: 700;
+      padding: 10px 16px;
+      z-index: 1000;
+      border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
+    a { color: var(--blue); text-underline-offset: 4px; }
+    a:hover { color: #b7e9ff; }
+    button, input, select { font: inherit; }
+    button, select, input {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 14px;
+    }
+    button { cursor: pointer; transition: background .15s, border-color .15s; }
+    button:hover, button[aria-selected="true"] {
+      border-color: var(--blue);
+      background: #1f3c55;
+    }
+    button.primary {
+      background: #1a415d;
+      border-color: var(--blue);
+      color: #eef8ff;
+      font-weight: 600;
+    }
+    button.primary:hover { background: #235579; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+    header {
+      padding: 26px max(24px, calc((100vw - 1460px)/2)) 0;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(125deg, #142a40 0%, #0a131f 75%);
+    }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.15;
+      margin: 10px 0 8px;
+    }
+    h2 { font-size: 24px; line-height: 1.3; margin: 26px 0 12px; }
+    h3 { font-size: 18px; line-height: 1.35; margin: 0 0 8px; }
+    p { margin: 6px 0 14px; }
+    .muted, small { color: var(--muted); }
+    small { font-size: 13.5px; }
+    nav[role="tablist"] {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 14px 0 16px;
+    }
+    nav[role="tablist"] button[aria-selected="true"] {
+      border-bottom: 3px solid var(--blue);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1508px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .panel[hidden] { display: none; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .focus { border-top: 4px solid var(--violet); }
+    .warning { border-left: 4px solid var(--amber); background: #142231; }
+    .danger { border-left: 4px solid var(--red); background: #1a1b2a; }
+    .success { border-left: 4px solid var(--green); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .step {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg-soft);
+    }
+    .step b { display: block; margin: 6px 0; }
+    .number { font-size: 24px; font-weight: 700; color: var(--blue); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kpi {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-soft);
+    }
+    .kpi strong { display: block; font-size: 22px; line-height: 1.2; color: var(--text); }
+    .kpi span { font-size: 13px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #203449;
+      color: var(--blue);
+      margin: 0 6px 6px 0;
+      border: 1px solid transparent;
+    }
+    .layer-sustentado { color: var(--green); border-color: rgba(130,220,180,.35); background: rgba(130,220,180,.1); }
+    .layer-obstaculo { color: var(--red); border-color: rgba(255,155,175,.35); background: rgba(255,155,175,.1); }
+    .layer-proposta { color: var(--violet); border-color: rgba(198,181,255,.35); background: rgba(198,181,255,.1); }
+    .layer-externo { color: var(--amber); border-color: rgba(255,209,132,.35); background: rgba(255,209,132,.1); }
+    .sev-alta { color: var(--red); border-color: rgba(255,155,175,.4); background: rgba(255,155,175,.12); }
+    .sev-media { color: var(--amber); border-color: rgba(255,209,132,.4); background: rgba(255,209,132,.12); }
+    .sev-baixa { color: var(--blue); border-color: rgba(123,213,255,.35); background: rgba(123,213,255,.1); }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .controls input[type="search"] { flex: 1; min-width: 240px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .btn-sm { padding: 6px 11px; font-size: 13.5px; border-radius: 7px; }
+    .list { display: grid; gap: 12px; }
+    .study {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+    .empty {
+      padding: 36px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    .maplayout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 16px;
+      align-items: start;
+    }
+    .mapviewport {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #0b1623;
+      height: 760px;
+      cursor: grab;
+      position: relative;
+    }
+    .mapviewport:active { cursor: grabbing; }
+    .mapviewport svg { display: block; transform-origin: 0 0; }
+    .inspector {
+      max-height: 760px;
+      overflow-y: auto;
+    }
+    .inspector section {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .node { cursor: pointer; }
+    .node:hover rect.cardbox { filter: brightness(1.12); }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .disc-card { padding: 20px; }
+    .disc-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .disc-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+    }
+    .disc-box.claim { border-top: 3px solid var(--amber); }
+    .disc-box.caveat { border-top: 3px solid var(--green); }
+    .doc-card {
+      padding: 15px 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .doc-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .ev-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ev-link {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .ev-link:hover { border-color: var(--blue); }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--blue); font-weight: 500; }
+    footer {
+      padding: 26px 24px;
+      max-width: 1508px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .statline { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .statline strong { color: var(--text); }
+    @media (max-width: 1080px) {
+      .hero, .maplayout, .disc-cols { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .inspector { max-height: none; }
+    }
+    @media (max-width: 640px) {
+      main { padding: 14px; }
+      .steps, .split { grid-template-columns: 1fr; }
+      .study { grid-template-columns: 1fr; }
+      .mapviewport { height: 500px; }
+      nav[role="tablist"] button { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel { animation: appear .18s ease; }
+      @keyframes appear { from { opacity: .45; } to { opacity: 1; } }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="eyebrow">Atlas da investigação · retrato local de <span id="hdr-snapshot">28/11/2026</span></div>
+    <h1>O que está sustentado, onde estão os obstáculos<br>e qual é o próximo alvo.</h1>
+    <p class="muted">Navegação estruturada entre <strong>resultados no escopo</strong>, <strong>modelos falsificados e erratas</strong>, <strong>propostas abertas</strong> e <strong>leituras externas</strong> — sem misturar níveis epistêmicos.</p>
+    <nav aria-label="Seções do painel" role="tablist">
+      <button role="tab" id="tabbtn-direction" aria-controls="direction" aria-selected="true" data-view="direction">Direção recomendada</button>
+      <button role="tab" id="tabbtn-map" aria-controls="map" aria-selected="false" data-view="map">Mapa estratificado</button>
+      <button role="tab" id="tabbtn-discrepancies" aria-controls="discrepancies" aria-selected="false" data-view="discrepancies">Ressalvas e divergências</button>
+      <button role="tab" id="tabbtn-studies" aria-controls="studies" aria-selected="false" data-view="studies">Catálogo de estudos</button>
+      <button role="tab" id="tabbtn-library" aria-controls="library" aria-selected="false" data-view="library">Biblioteca do projeto</button>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ABA 1: DIREÇÃO RECOMENDADA (TELA INICIAL) -->
+    <section id="direction" class="panel" role="tabpanel" aria-labelledby="tabbtn-direction">
+      <div class="hero">
+        <article class="card focus">
+          <span class="badge layer-proposta">Alvo prioritário · Collatz / Syracuse</span>
+          <span class="badge">Derivação A (barreira) + Alvo D (potencial V)</span>
+          <h2>Próximo alvo de Collatz: chegar à faixa central (~2n).</h2>
+          <p><strong>Onde já chegamos:</strong> para <em>n ≥ 4</em>, há prova indutiva e certificado finito cobrindo todas as unidades módulo 3ⁿ na faixa <strong>S ≥ 3n + 7</strong> (com <em>S ≤ 2·3ⁿ⁻¹ + n − 1</em>; 240 políticas e 13.068 palavras validadas).</p>
+          <p><strong>Por que falhamos abaixo de 3n até agora:</strong> a barreira combinatória <code>binom(m,r) ≥ 3^r</code> impede blocos de 1 a 4 passos de atingir custo <em>≤ 2r</em>, mas essa obstrução <strong>abre exatamente em r = 5</strong> (<code>binom(10,5) = 252 ≥ 243</code>) e o limite assintótico fica em <code>a_* ∈ (8/5, 5/3) &lt; 2</code>.</p>
+          <p><strong>O que este alvo permitiria concluir (e o que não fecharia):</strong> um potencial limitado <em>V</em> com <code>e + V(J_e(x)) − V(x) ≤ 2 − η</code> (<em>η &gt; 0</em>), verificável exatamente módulo <code>3^{h+1}</code>, daria <em>μ_r &lt; 2r</em> e abriria a transferência cronológica até a faixa <em>2n</em> — mas ainda <strong>não</strong> fecharia a minorante relativa à média exigida por Wirsching nem provaria convergência global dos inteiros positivos. Se falhar em família simples, produz uma obstrução rigorosa antes de gastar CPU.</p>
+          <div class="actions">
+            <a class="ev-link" href="teorias/SYRACUSE_LIMITE_CUSTO_20261025.md">Abrir nota do alvo (limite de custo e potencial V)</a>
+            <a class="ev-link" href="teorias/SYRACUSE_COBERTURA_UNIFORME_20261025.md">Prova da cobertura 3n+7</a>
+            <button class="primary btn-sm" data-open="collatz_barreira_potencial">Inspecionar alvo no mapa</button>
+          </div>
+        </article>
+
+        <aside class="card">
+          <h3>Extensão real do repositório</h3>
+          <p class="muted">Contagem local sem execução científica; número de arquivos não mede proximidade de uma demonstração.</p>
+          <div id="dir-kpis" class="kpis"></div>
+          <p><small>Regra de leitura: <strong>Sustentados</strong> valem apenas no escopo e nas hipóteses declaradas; <strong>Obstáculos</strong> registram falhas úteis; <strong>Leituras externas</strong> nunca substituem verificação local.</small></p>
+        </aside>
+      </div>
+
+      <h2>Trilha operacional para o alvo de Collatz</h2>
+      <div class="steps">
+        <article class="step">
+          <span class="number">01</span>
+          <b>Traduzir para e_ℓ(k, a) de Wirsching</b>
+          <p>Mapear exatamente nossas contagens com limites cronológicos para a notação e média binomial de Wirsching (pp. 4–5).</p>
+          <small>Evita importar critérios de densidade fora de hipótese.</small>
+        </article>
+        <article class="step">
+          <span class="number">02</span>
+          <b>Construir ou obstruir o potencial V</b>
+          <p>Procurar <em>V: ℤ₃^× → ℝ</em> limitado com <em>e + V(J_e(x)) − V(x) ≤ 2 − η</em> e verificação racional módulo 3^{h+1}.</p>
+          <small>Se houver busca finita, pré-declarar h, E e regra de parada.</small>
+        </article>
+        <article class="step">
+          <span class="number">03</span>
+          <b>Verificar transferência cronológica</b>
+          <p>Conferir bases finitas e limites individuais <em>C_i</em> para levar <em>μ_r &lt; 2r</em> à construção de palavras.</p>
+          <small>Um potencial isolado com η = 0 não fecha esta passagem.</small>
+        </article>
+        <article class="step">
+          <span class="number">04</span>
+          <b>Controlar multiplicidades por classe</b>
+          <p>Limitar a menor contagem em relação à média na faixa <em>2n + O(√n)</em> (Teorema 1 de Wirsching).</p>
+          <small>Mistura L¹ pequena ou massa global positiva não bastam.</small>
+        </article>
+      </div>
+
+      <div class="card warning">
+        <span class="badge sev-alta">Destaque de auditoria</span>
+        <strong>Alguns resumos têm afirmações mais fortes que as ressalvas nas notas.</strong>
+        <p>Foram mapeadas <strong id="dir-disc-count">13</strong> divergências concretas entre resumos antigos/tabelas e erratas posteriores (como o produto divergente e universalidade de base na It. 3, a retirada da cota analítica da Etapa B, a regra R2 no m4-v3, o escopo do Certificado 11.3b e rebaixamentos na Matriz K1–K12).</p>
+        <div class="actions">
+          <button class="primary btn-sm" data-goto="discrepancies">Abrir comparativo completo de ressalvas</button>
+          <a class="ev-link" href="docs/ESTADO_ATUAL.md">ESTADO_ATUAL.md</a>
+          <a class="ev-link" href="docs/ANDAMENTO.md">ANDAMENTO.md</a>
+        </div>
+      </div>
+
+      <h2>Todas as demais frentes continuam acessíveis</h2>
+      <div class="grid">
+        <article class="card success">
+          <span class="badge layer-sustentado">Espectroscopia &amp; Funções L</span>
+          <h3>100k zeros, VN-1, PT-1 e Momentos Negativos</h3>
+          <p>Instrumento calibrado em 30 blocos (C1/C2/C3, com R2 em m4-v3), variância de Berry 9/9 blocos e 8 testes favoráveis em MN-1..3 (com Errata Etapa B retirando a explicação do erro).</p>
+          <div class="actions">
+            <button class="btn-sm" data-track-map="espectro">Filtrar frente no mapa</button>
+            <button class="btn-sm" data-open="etapa_b_errata">Ver Errata B / R3</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge layer-obstaculo">Hamiltonianos &amp; Operadores</span>
+          <h3>Matriz K1–K12, 11.3b, Falsificações e Altura de Weil</h3>
+          <p>Certificado 11.3b (461 linhas sob RH+H-tab), falsificação L² de BBM, 23 modos IR em H_SR, não-compacidade de d(x)^{-s} e espectro cíclico da altura de Weil.</p>
+          <div class="actions">
+            <button class="btn-sm" data-track-map="hamilton">Filtrar frente no mapa</button>
+            <button class="btn-sm" data-open="next_ir_confinement">Alvo: barreira IR</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge layer-proposta">Collatz–ζ (Sob Auditoria)</span>
+          <h3>It. 3–4 (Mellin / Contagens Finitas) &amp; Controle Base b=5,7</h3>
+          <p>P_L(s) extraído de inteiros finitos concorda com ζ(1−2πi/log 3) a 11 dígitos (Λ_L≈26), mas precisa do controle b=5,7 (ressalva B32) para separar geometria universal de 3x+1.</p>
+          <div class="actions">
+            <button class="btn-sm" data-open="discreto_collatz_zeta">Ver It. 4 no mapa</button>
+            <button class="btn-sm" data-open="next_base_control">Alvo: bases b=5,7</button>
+          </div>
+        </article>
+
+        <article class="card warning">
+          <span class="badge layer-externo">Auditorias Externas</span>
+          <h3>Alpöge/Lean, Adriazola, grh-lean, QRH &amp; Horizonte p-ádico</h3>
+          <p>Leituras críticas isolam lacunas abertas (Hipóteses 12.12–18.10, contraexemplo Gram diag(0,1,…,1), erro X^{ε(X)} em E⇒GLOBAL). Nenhuma prova externa foi certificada aqui.</p>
+          <div class="actions">
+            <button class="btn-sm" data-track-map="auditoria">Filtrar auditorias no mapa</button>
+            <button class="btn-sm" data-open="next_gram_collatz">Alvo: Gram Collatz</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 2: MAPA ESTRATIFICADO DE RELAÇÕES -->
+    <section id="map" class="panel" hidden role="tabpanel" aria-labelledby="tabbtn-map">
+      <h2>Mapa estratificado de relações e dependências</h2>
+      <p>No modo padrão, o mapa separa estritamente os estudos em <strong>4 camadas epistêmicas horizontais</strong> para não misturar resultados sustentados, obstáculos, propostas abertas e leituras externas. Setas indicam relação lógica ou metodológica, nunca equivalência automática de prova.</p>
+
+      <div class="controls">
+        <label>Organização do grafo
+          <select id="map-layout">
+            <option value="layers">Por nível epistêmico (4 camadas separadas)</option>
+            <option value="tracks">Por frente de pesquisa (4 trilhas)</option>
+          </select>
+        </label>
+        <label>Frente
+          <select id="map-track">
+            <option value="all">Todas as frentes</option>
+            <option value="collatz">Collatz e Syracuse</option>
+            <option value="espectro">Espectroscopia e Funções L</option>
+            <option value="hamilton">Hamiltonianos e Operadores</option>
+            <option value="auditoria">Auditorias Externas e Gram</option>
+          </select>
+        </label>
+        <label>Nível epistêmico
+          <select id="map-layer">
+            <option value="all">Todos os níveis</option>
+            <option value="sustentado">Nível 1 · Sustentados no escopo</option>
+            <option value="obstaculo">Nível 2 · Obstáculos e refutações</option>
+            <option value="proposta">Nível 3 · Propostas e alvos</option>
+            <option value="externo">Nível 4 · Leituras externas</option>
+          </select>
+        </label>
+        <label>Ir para estudo (teclado)
+          <select id="map-select"></select>
+        </label>
+        <label>Zoom
+          <span>
+            <button type="button" class="btn-sm" id="zoom-out" aria-label="Reduzir zoom do mapa">−</button>
+            <button type="button" class="btn-sm" id="zoom-reset">100%</button>
+            <button type="button" class="btn-sm" id="zoom-in" aria-label="Aumentar zoom do mapa">+</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="legend" aria-label="Legenda de níveis e setas">
+        <span class="legend-item"><span class="dot" style="background:var(--green)"></span>Nível 1: Sustentado</span>
+        <span class="legend-item"><span class="dot" style="background:var(--red)"></span>Nível 2: Obstáculo / Refutação</span>
+        <span class="legend-item"><span class="dot" style="background:var(--violet)"></span>Nível 3: Proposta / Alvo</span>
+        <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Nível 4: Leitura externa</span>
+        <span class="muted">· Setas: linha contínua = relação interna / alvo / refutação; tracejada = entrada externa ou condicional. Arraste para rolar.</span>
+      </div>
+
+      <div class="maplayout">
+        <div class="mapviewport" id="map-viewport" tabindex="0" aria-label="Área rolável do mapa estratificado de estudos">
+          <svg id="graph" width="1680" height="1140" viewBox="0 0 1680 1140" role="img" aria-label="Grafo estratificado dos estudos do projeto"></svg>
+        </div>
+        <aside id="inspector" class="card inspector" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ABA 3: RESSALVAS E DIVERGÊNCIAS -->
+    <section id="discrepancies" class="panel" hidden role="tabpanel" aria-labelledby="tabbtn-discrepancies">
+      <h2>Ressalvas e divergências entre resumos e notas</h2>
+      <p>Confronto explícito dos pontos onde páginas de resumo, títulos antigos ou comunicações preliminares usam linguagem mais forte do que as erratas, revisões e notas detalhadas do repositório.</p>
+
+      <div class="controls">
+        <input id="disc-search" type="search" aria-label="Buscar divergências" placeholder="Ex.: Mellin, Etapa B, Zenodo, R2, Gram, K2a">
+        <select id="disc-area" aria-label="Filtrar divergências por área">
+          <option value="all">Todas as áreas</option>
+          <option value="collatz">Collatz e Collatz–ζ</option>
+          <option value="espectro">Espectroscopia e Momentos Negativos</option>
+          <option value="hamilton">Operadores e Certificado 11.3b</option>
+          <option value="auditoria">Anúncios e Auditorias Externas</option>
+        </select>
+        <select id="disc-sev" aria-label="Filtrar por gravidade da ressalva">
+          <option value="all">Todas as severidades</option>
+          <option value="alta">Alta (conclusão retirada ou vínculo não validado)</option>
+          <option value="media">Média (escopo condicional ou ressalva numérica)</option>
+          <option value="baixa">Baixa (correção de convenção ou rótulo)</option>
+        </select>
+      </div>
+      <p id="disc-count" aria-live="polite"></p>
+      <div id="disc-list" class="list"></div>
+    </section>
+
+    <!-- ABA 4: CATÁLOGO DE ESTUDOS -->
+    <section id="studies" class="panel" hidden role="tabpanel" aria-labelledby="tabbtn-studies">
+      <h2>Catálogo curado de estudos e frentes</h2>
+      <p>Todos os <span id="cat-total">35</span> estudos estruturados no mapa, filtráveis por <strong>nível epistêmico</strong> e <strong>frente</strong>. Contagens e rótulos descrevem apenas o escopo registrado em cada documento.</p>
+      <div class="controls">
+        <input id="study-search" type="search" aria-label="Buscar estudos no catálogo" placeholder="Buscar por título, métrica, obstáculo ou arquivo">
+        <select id="study-layer" aria-label="Filtrar catálogo por nível epistêmico">
+          <option value="all">Todos os níveis</option>
+          <option value="sustentado">Nível 1 · Sustentados</option>
+          <option value="obstaculo">Nível 2 · Obstáculos / Refutações</option>
+          <option value="proposta">Nível 3 · Propostas / Alvos</option>
+          <option value="externo">Nível 4 · Leituras externas</option>
+        </select>
+        <select id="study-track" aria-label="Filtrar catálogo por frente">
+          <option value="all">Todas as frentes</option>
+          <option value="collatz">Collatz e Syracuse</option>
+          <option value="espectro">Espectroscopia e Funções L</option>
+          <option value="hamilton">Hamiltonianos e Operadores</option>
+          <option value="auditoria">Auditorias Externas e Gram</option>
+        </select>
+      </div>
+      <p id="study-count" aria-live="polite"></p>
+      <div id="study-list" class="list"></div>
+    </section>
+
+    <!-- ABA 5: BIBLIOTECA PESQUISÁVEL DO PROJETO -->
+    <section id="library" class="panel" hidden role="tabpanel" aria-labelledby="tabbtn-library">
+      <h2>Biblioteca pesquisável do projeto</h2>
+      <p>Índice completo dos documentos Markdown em <code>docs/</code>, <code>teorias/</code>, <code>hipoteses/</code>, <code>results/</code> (relatórios, declarações e erratas) e raiz. A busca pesquisa título, caminho e trecho inicial do documento. Incluir uma nota aqui não valida suas afirmações.</p>
+      <div class="controls">
+        <input id="doc-search" type="search" aria-label="Buscar documentos por título, caminho ou trecho" placeholder="Ex.: Syracuse, errata, Dirichlet, Gram, certificado, Pearce-Crump">
+        <select id="doc-folder" aria-label="Filtrar biblioteca por pasta">
+          <option value="all">Todas as pastas</option>
+          <option value="docs">docs — registros e auditorias</option>
+          <option value="teorias">teorias — alvos e derivações</option>
+          <option value="hipoteses">hipoteses — fichas e literatura</option>
+          <option value="results">results — declarações, erratas e resultados</option>
+          <option value="raiz">raiz — plano e instruções</option>
+        </select>
+        <select id="doc-tag" aria-label="Filtrar biblioteca por assunto ou tipo">
+          <option value="all">Todos os temas/tipos</option>
+          <option value="errata">Erratas e revisões</option>
+          <option value="auditoria">Auditorias e leituras externas</option>
+          <option value="protocolo">Declarações, protocolos e adendos</option>
+          <option value="collatz">Collatz e Syracuse</option>
+          <option value="riemann">Riemann, Dirichlet e momentos</option>
+          <option value="operadores">Operadores e Etapa 11</option>
+        </select>
+      </div>
+      <p id="doc-count" aria-live="polite"></p>
+      <div id="doc-list" class="list"></div>
+      <div class="controls">
+        <button id="doc-more">Mostrar mais documentos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="inventory" class="statline"></div>
+    <p>Arquivo local autônomo (sem rede, sem execução de experimentos). As fontes originais e seus manifestos SHA-256 continuam sendo a autoridade para hipóteses, escopo e ressalvas.</p>
+    <details>
+      <summary>Manutenção e regeneração do painel</summary>
+      <p>Fonte curada: <code>dashboard/estudos.json</code> · Apresentação: <code>dashboard/template.html</code> · Gerador: <code>python3 scripts/atualizar_dashboard.py</code>.</p>
+    </details>
+  </footer>
+
+  <script>
+    const DATA = __PROJECT_DATA__;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    const layerMap = Object.fromEntries(DATA.layers.map(l => [l.id, l]));
+    const trackMap = DATA.tracks;
+    const edgeColors = {
+      sustenta: '#82dcb4',
+      refuta: '#ff9baf',
+      alvo: '#c6b5ff',
+      externo: '#ffd184'
+    };
+
+    let selected = DATA.meta.primary_target_id || DATA.nodes[0].id;
+    let mapZoom = 1.0;
+    let docLimit = 50;
+
+    function view(id) {
+      document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== id);
+      document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === id)));
+      if (id === 'map') draw();
+    }
+
+    document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view(b.dataset.view));
+    document.querySelectorAll('[role=tab]').forEach((b, i, all) => {
+      b.onkeydown = e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          let nextIdx = i;
+          if (e.key === 'ArrowRight') nextIdx = (i + 1) % all.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (i + all.length - 1) % all.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = all.length - 1;
+          all[nextIdx].focus();
+          view(all[nextIdx].dataset.view);
+        }
+      };
+    });
+
+    function openStudy(id) {
+      if (!DATA.nodes.find(n => n.id === id)) return;
+      selected = id;
+      $('map-track').value = 'all';
+      $('map-layer').value = 'all';
+      view('map');
+      $('map-select').value = id;
+      inspect();
+      const nodeEl = document.querySelector(`[data-node="${id}"]`);
+      if (nodeEl) nodeEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function openTrackOnMap(track) {
+      $('map-track').value = track;
+      $('map-layer').value = 'all';
+      const first = DATA.nodes.find(n => n.track === track);
+      if (first) selected = first.id;
+      view('map');
+    }
+
+    function openDiscrepancy(discId) {
+      $('disc-search').value = '';
+      $('disc-area').value = 'all';
+      $('disc-sev').value = 'all';
+      renderDiscrepancies();
+      view('discrepancies');
+      const card = document.getElementById('disc-' + discId);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.focus();
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) { openStudy(openBtn.dataset.open); return; }
+      const trackBtn = e.target.closest('[data-track-map]');
+      if (trackBtn) { openTrackOnMap(trackBtn.dataset.trackMap); return; }
+      const gotoBtn = e.target.closest('[data-goto]');
+      if (gotoBtn) { view(gotoBtn.dataset.goto); return; }
+      const discBtn = e.target.closest('[data-open-disc]');
+      if (discBtn) { openDiscrepancy(discBtn.dataset.openDisc); return; }
+    });
+
+    function renderBadges(n) {
+      const l = layerMap[n.layer];
+      return `<span class="badge layer-${esc(n.layer)}">${esc(l.short)}</span><span class="badge">${esc(n.epist)}</span>`;
+    }
+
+    function renderEvidenceLinks(n) {
+      const primary = n.source_exists
+        ? `<a class="ev-link" href="${esc(n.file)}">Nota principal (${esc(n.file.split('/').pop())})</a>`
+        : `<span class="badge layer-obstaculo">Arquivo ausente: ${esc(n.file)}</span>`;
+      const extras = (n.extra_files || []).map(ef => ef.exists
+        ? `<a class="ev-link" href="${esc(ef.path)}">${esc(ef.label)}</a>`
+        : `<span class="muted">${esc(ef.label)} (ausente)</span>`).join('');
+      return `<div class="ev-list">${primary}${extras}</div>`;
+    }
+
+    function inspect() {
+      const n = DATA.nodes.find(x => x.id === selected) || DATA.nodes[0];
+      if (!n) return;
+      selected = n.id;
+      $('map-select').value = n.id;
+      const incoming = DATA.edges.filter(e => e.to === n.id);
+      const outgoing = DATA.edges.filter(e => e.from === n.id);
+      const discs = (n.discrepancy_ids || []).map(id => DATA.discrepancies.find(d => d.id === id)).filter(Boolean);
+
+      const discHtml = discs.length
+        ? `<section class="card warning" style="padding:12px;margin-top:12px">
+             <strong>Ressalva resumo × nota vinculada</strong>
+             ${discs.map(d => `<p style="margin:6px 0 8px"><small>${esc(d.title)}</small><br><button class="btn-sm" data-open-disc="${esc(d.id)}">Ver divergência</button></p>`).join('')}
+           </section>`
+        : '';
+
+      const relBlock = (items, isIncoming) => {
+        if (!items.length) return '<p class="muted"><small>Nenhuma registrada nesta direção.</small></p>';
+        return items.map(e => {
+          const targetId = isIncoming ? e.from : e.to;
+          const target = DATA.nodes.find(x => x.id === targetId);
+          return `<p style="margin:6px 0"><small style="color:${edgeColors[e.kind] || '#7bd5ff'}">${esc(e.rel)}</small><br><button class="btn-sm" data-open="${esc(targetId)}">${esc(target ? target.title : targetId)}</button></p>`;
+        }).join('');
+      };
+
+      $('inspector').innerHTML = `
+        ${renderBadges(n)}
+        <h3>${esc(n.title)}</h3>
+        <small>${esc(n.date)} · ${esc(trackMap[n.track])}</small>
+        <section>
+          <strong>O que foi registrado</strong>
+          <p>${esc(n.summary)}</p>
+          <p><small><strong>Métricas e dados:</strong> ${esc(n.metrics)}</small></p>
+        </section>
+        <section>
+          <strong>Limites e o que NÃO conclui</strong>
+          <p>${esc(n.limits)}</p>
+        </section>
+        ${discHtml}
+        <section>
+          <strong>Evidências no repositório</strong>
+          ${renderEvidenceLinks(n)}
+        </section>
+        <section>
+          <strong>Depende de / Origem</strong>
+          ${relBlock(incoming, true)}
+        </section>
+        <section>
+          <strong>Alimenta / Exige / Audita</strong>
+          ${relBlock(outgoing, false)}
+        </section>
+      `;
+    }
+
+    function draw() {
+      const mode = $('map-layout').value;
+      const trackFilter = $('map-track').value;
+      const layerFilter = $('map-layer').value;
+
+      const visibleNodes = DATA.nodes.filter(n =>
+        (trackFilter === 'all' || n.track === trackFilter) &&
+        (layerFilter === 'all' || n.layer === layerFilter)
+      );
+      const visibleIds = new Set(visibleNodes.map(n => n.id));
+      if (visibleNodes.length && !visibleIds.has(selected)) {
+        selected = visibleNodes[0].id;
+      }
+
+      const cardW = 265, cardH = 104, gapX = 285, gapY = 122, padLeft = 250, topMargin = 28;
+      let groups = [];
+      if (mode === 'layers') {
+        groups = DATA.layers.map(l => ({
+          id: l.id,
+          title: l.label,
+          desc: l.desc,
+          color: l.color,
+          bg: l.bg,
+          nodes: visibleNodes.filter(n => n.layer === l.id).sort((a, b) => (a.band_row - b.band_row) || (a.band_col - b.band_col))
+        }));
+      } else {
+        const tOrder = ['collatz', 'espectro', 'hamilton', 'auditoria'];
+        const tColors = { collatz: '#7bd5ff', espectro: '#82dcb4', hamilton: '#c6b5ff', auditoria: '#ffd184' };
+        groups = tOrder.map(tid => ({
+          id: tid,
+          title: trackMap[tid],
+          desc: 'Frente de pesquisa (cores internas mantêm o nível epistêmico separado).',
+          color: tColors[tid],
+          bg: 'rgba(123, 213, 255, 0.05)',
+          nodes: visibleNodes.filter(n => n.track === tid).sort((a, b) => (a.track_row - b.track_row) || (a.track_col - b.track_col))
+        }));
+      }
+
+      const positions = {};
+      let currentY = topMargin;
+      let maxCols = 4;
+      const bandRects = [];
+
+      groups.forEach(g => {
+        const colsPerRow = 5;
+        const rowsNeeded = Math.max(1, Math.ceil(g.nodes.length / colsPerRow));
+        const bandH = Math.max(140, rowsNeeded * gapY + 26);
+        bandRects.push({ ...g, y: currentY, h: bandH });
+        g.nodes.forEach((n, idx) => {
+          const c = idx % colsPerRow;
+          const r = Math.floor(idx / colsPerRow);
+          maxCols = Math.max(maxCols, c + 1);
+          positions[n.id] = {
+            x: padLeft + c * gapX,
+            y: currentY + 14 + r * gapY
+          };
+        });
+        currentY += bandH + 16;
+      });
+
+      const svgW = padLeft + Math.max(5, maxCols) * gapX + 30;
+      const svgH = Math.max(400, currentY + 20);
+      const svg = $('graph');
+      svg.setAttribute('width', String(svgW));
+      svg.setAttribute('height', String(svgH));
+      svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+      svg.style.transform = `scale(${mapZoom})`;
+
+      let html = `
+        <defs>
+          <marker id="arr-sustenta" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#82dcb4"/></marker>
+          <marker id="arr-refuta" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff9baf"/></marker>
+          <marker id="arr-alvo" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#c6b5ff"/></marker>
+          <marker id="arr-externo" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ffd184"/></marker>
+        </defs>
+      `;
+
+      bandRects.forEach(b => {
+        const titleWords = b.title.split('·');
+        html += `
+          <rect x="12" y="${b.y}" width="${svgW - 24}" height="${b.h}" rx="12" fill="${b.bg}" stroke="${b.color}" stroke-opacity="0.35" stroke-width="1"/>
+          <rect x="12" y="${b.y}" width="6" height="${b.h}" rx="3" fill="${b.color}"/>
+          <text x="28" y="${b.y + 32}" fill="${b.color}" font-size="14" font-weight="700">${esc(titleWords[0].trim())}</text>
+          ${titleWords[1] ? `<text x="28" y="${b.y + 52}" fill="#e7eef6" font-size="13" font-weight="600">${esc(titleWords[1].trim())}</text>` : ''}
+          <text x="28" y="${b.y + 76}" fill="#a4b7ca" font-size="11.5">${esc(b.nodes.length)} estudo(s) visíveis</text>
+        `;
+      });
+
+      DATA.edges.filter(e => positions[e.from] && positions[e.to]).forEach(e => {
+        const a = positions[e.from];
+        const b = positions[e.to];
+        const isAdj = e.from === selected || e.to === selected;
+        const x1 = a.x + cardW / 2;
+        const y1 = a.y + cardH / 2;
+        const x2 = b.x + cardW / 2;
+        const y2 = b.y + cardH / 2;
+        const cx1 = x1 + (x2 - x1) * 0.25;
+        const cy1 = y1 + (y1 === y2 ? -35 : (y2 - y1) * 0.1);
+        const cx2 = x2 - (x2 - x1) * 0.25;
+        const cy2 = y2 + (y1 === y2 ? -35 : (y1 - y2) * 0.1);
+        const col = edgeColors[e.kind] || '#7bd5ff';
+        const dash = e.kind === 'externo' ? 'stroke-dasharray="5,4"' : '';
+        const op = isAdj ? '0.95' : '0.32';
+        const sw = isAdj ? '2.4' : '1.4';
+        html += `<path d="M${x1},${y1} C${cx1},${cy1} ${cx2},${cy2} ${x2},${y2}" stroke="${col}" stroke-opacity="${op}" stroke-width="${sw}" ${dash} fill="none" marker-end="url(#arr-${e.kind})"><title>${esc(e.rel)}</title></path>`;
+      });
+
+      visibleNodes.forEach(n => {
+        const p = positions[n.id];
+        const l = layerMap[n.layer];
+        const lines = n.short.split('\n');
+        const isSel = n.id === selected;
+        const hasDisc = (n.discrepancy_ids || []).length > 0;
+        html += `
+          <g class="node" tabindex="0" role="button" aria-label="${esc(n.title)}" data-node="${n.id}" transform="translate(${p.x},${p.y})">
+            <rect class="cardbox" width="${cardW}" height="${cardH}" rx="11" fill="#132334" stroke="${isSel ? '#ffffff' : l.color}" stroke-width="${isSel ? 3 : 1.4}"/>
+            <rect width="5" height="${cardH}" rx="2" fill="${l.color}"/>
+            <text x="14" y="25" fill="#e7eef6" font-size="13.5" font-weight="600">
+              ${lines.map((ln, i) => `<tspan x="14" dy="${i ? 19 : 0}">${esc(ln)}</tspan>`).join('')}
+            </text>
+            <text x="14" y="73" fill="#a4b7ca" font-size="11.5">${esc(trackMap[n.track].split(' ')[0])} · ${esc(n.epist)}</text>
+            <text x="14" y="91" fill="${l.color}" font-size="11.5" font-weight="600">${esc(l.short)}</text>
+            ${hasDisc ? `<rect x="${cardW - 76}" y="74" width="66" height="20" rx="10" fill="rgba(255,209,132,0.18)" stroke="#ffd184" stroke-width="1"/><text x="${cardW - 43}" y="88" text-anchor="middle" fill="#ffd184" font-size="10.5" font-weight="700">Ressalva</text>` : ''}
+          </g>
+        `;
+      });
+
+      if (!visibleNodes.length) {
+        html += `<text x="40" y="90" fill="#a4b7ca" font-size="16">Nenhum estudo corresponde à combinação de filtros.</text>`;
+      }
+
+      svg.innerHTML = html;
+      svg.querySelectorAll('[data-node]').forEach(el => {
+        const act = () => {
+          selected = el.dataset.node;
+          draw();
+        };
+        el.onclick = act;
+        el.onkeydown = e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            act();
+          }
+        };
+      });
+      inspect();
+    }
+
+    $('map-select').innerHTML = DATA.nodes.map(n => `<option value="${esc(n.id)}">[${esc(layerMap[n.layer].short)}] ${esc(n.title)}</option>`).join('');
+    $('map-select').onchange = e => { selected = e.target.value; draw(); };
+    $('map-layout').onchange = draw;
+    $('map-track').onchange = draw;
+    $('map-layer').onchange = draw;
+    $('zoom-out').onclick = () => { mapZoom = Math.max(0.65, +(mapZoom - 0.15).toFixed(2)); $('zoom-reset').textContent = `${Math.round(mapZoom * 100)}%`; draw(); };
+    $('zoom-in').onclick = () => { mapZoom = Math.min(1.45, +(mapZoom + 0.15).toFixed(2)); $('zoom-reset').textContent = `${Math.round(mapZoom * 100)}%`; draw(); };
+    $('zoom-reset').onclick = () => { mapZoom = 1.0; $('zoom-reset').textContent = '100%'; draw(); };
+
+    // Drag to pan inside map viewport
+    (function setupPan() {
+      const vp = $('map-viewport');
+      let down = false, sx = 0, sy = 0, sl = 0, st = 0;
+      vp.addEventListener('mousedown', e => {
+        if (e.target.closest('[data-node]')) return;
+        down = true; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop;
+      });
+      window.addEventListener('mousemove', e => {
+        if (!down) return;
+        vp.scrollLeft = sl - (e.clientX - sx);
+        vp.scrollTop = st - (e.clientY - sy);
+      });
+      window.addEventListener('mouseup', () => { down = false; });
+    })();
+
+    function renderDiscrepancies() {
+      const q = norm($('disc-search').value);
+      const area = $('disc-area').value;
+      const sev = $('disc-sev').value;
+      const items = (DATA.discrepancies || []).filter(d =>
+        (area === 'all' || d.area === area) &&
+        (sev === 'all' || d.severity === sev) &&
+        norm(`${d.title} ${d.summary_claim} ${d.note_caveat} ${d.impact}`).includes(q)
+      );
+      $('disc-count').textContent = `${items.length} de ${(DATA.discrepancies || []).length} divergências exibidas`;
+      $('disc-list').innerHTML = items.map(d => `
+        <article id="disc-${esc(d.id)}" tabindex="-1" class="card disc-card warning">
+          <div>
+            <span class="badge sev-${esc(d.severity)}">Severidade ${esc(d.severity)}</span>
+            <span class="badge">${esc(trackMap[d.area] || d.area)}</span>
+          </div>
+          <h3>${esc(d.title)}</h3>
+          <div class="disc-cols">
+            <div class="disc-box claim">
+              <strong>Afirmação mais forte (resumo / versão anterior)</strong>
+              <p>${esc(d.summary_claim)}</p>
+              ${d.summary_exists ? `<a class="ev-link" href="${esc(d.summary_file)}">Abrir resumo (${esc(d.summary_file)})</a>` : `<small class="muted">${esc(d.summary_file)}</small>`}
+            </div>
+            <div class="disc-box caveat">
+              <strong>Ressalva / errata nas notas detalhadas</strong>
+              <p>${esc(d.note_caveat)}</p>
+              ${d.note_exists ? `<a class="ev-link" href="${esc(d.note_file)}">Abrir nota/errata (${esc(d.note_file)})</a>` : `<small class="muted">${esc(d.note_file)}</small>`}
+            </div>
+          </div>
+          <p><strong>Impacto na leitura atual:</strong> ${esc(d.impact)}</p>
+          <div class="actions">
+            ${(d.related_nodes || []).map(nid => {
+              const nd = DATA.nodes.find(x => x.id === nid);
+              return nd ? `<button class="btn-sm" data-open="${esc(nid)}">Ver no mapa: ${esc(nd.short.replace(/\n/g, ' '))}</button>` : '';
+            }).join('')}
+          </div>
+        </article>
+      `).join('') || '<p class="empty">Nenhuma divergência corresponde aos filtros atuais.</p>';
+    }
+    $('disc-search').oninput = renderDiscrepancies;
+    $('disc-area').onchange = renderDiscrepancies;
+    $('disc-sev').onchange = renderDiscrepancies;
+
+    function renderStudies() {
+      const q = norm($('study-search').value);
+      const lf = $('study-layer').value;
+      const tf = $('study-track').value;
+      const ns = DATA.nodes.filter(n =>
+        (lf === 'all' || n.layer === lf) &&
+        (tf === 'all' || n.track === tf) &&
+        norm(`${n.title} ${n.summary} ${n.metrics} ${n.limits} ${n.file} ${trackMap[n.track]}`).includes(q)
+      );
+      $('study-count').textContent = `${ns.length} de ${DATA.nodes.length} estudos selecionados`;
+      $('study-list').innerHTML = ns.map(n => `
+        <article class="card study">
+          <div>
+            ${renderBadges(n)}
+            <span class="badge">${esc(trackMap[n.track])}</span>
+            ${(n.discrepancy_ids || []).length ? `<span class="badge sev-media">Tem ressalva resumo × nota</span>` : ''}
+            <h3>${esc(n.title)}</h3>
+            <small>${esc(n.date)}</small>
+            <p>${esc(n.summary)}</p>
+            <details>
+              <summary>Métricas, limites e evidências</summary>
+              <p><strong>Métricas:</strong> ${esc(n.metrics)}</p>
+              <p><strong>Limites:</strong> ${esc(n.limits)}</p>
+              ${renderEvidenceLinks(n)}
+            </details>
+          </div>
+          <div class="actions" style="flex-direction:column;align-items:flex-end">
+            <button class="btn-sm" data-open="${esc(n.id)}">Ver no mapa</button>
+          </div>
+        </article>
+      `).join('') || '<p class="empty">Nenhum estudo corresponde aos filtros.</p>';
+    }
+    $('study-search').oninput = renderStudies;
+    $('study-layer').onchange = renderStudies;
+    $('study-track').onchange = renderStudies;
+
+    function renderLibrary() {
+      const q = norm($('doc-search').value);
+      const ff = $('doc-folder').value;
+      const tf = $('doc-tag').value;
+      const ds = DATA.documents.filter(d =>
+        (ff === 'all' || d.folder === ff) &&
+        (tf === 'all' || (d.tags || []).includes(tf)) &&
+        norm(`${d.title} ${d.path} ${d.excerpt || ''} ${(d.tags || []).join(' ')}`).includes(q)
+      );
+      $('doc-count').textContent = `${ds.length} documentos encontrados · mostrando ${Math.min(ds.length, docLimit)}`;
+      $('doc-list').innerHTML = ds.slice(0, docLimit).map(d => `
+        <article class="card doc-card">
+          <div class="doc-top">
+            <a href="${esc(d.path)}"><strong>${esc(d.title)}</strong></a>
+            <small>${esc(d.date)} · ${esc(d.folder)}</small>
+          </div>
+          <div class="doc-path">${esc(d.path)}</div>
+          ${d.excerpt ? `<p style="margin:2px 0 4px"><small>${esc(d.excerpt)}</small></p>` : ''}
+          <div>${(d.tags || []).map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div>
+        </article>
+      `).join('') || '<p class="empty">Nenhum documento encontrado. Tente outro termo ou filtro.</p>';
+      $('doc-more').hidden = ds.length <= docLimit;
+    }
+    $('doc-search').oninput = $('doc-folder').onchange = $('doc-tag').onchange = () => { docLimit = 50; renderLibrary(); };
+    $('doc-more').onclick = () => { docLimit += 50; renderLibrary(); };
+
+    // Populate KPIs and Footer Inventory
+    const inv = DATA.inventory || {};
+    $('hdr-snapshot').textContent = DATA.snapshot;
+    $('cat-total').textContent = DATA.nodes.length;
+    $('dir-disc-count').textContent = (DATA.discrepancies || []).length;
+    $('dir-kpis').innerHTML = `
+      <div class="kpi"><strong>${DATA.nodes.filter(n => n.layer === 'sustentado').length}</strong><span>Sustentados no escopo</span></div>
+      <div class="kpi"><strong>${DATA.nodes.filter(n => n.layer === 'obstaculo').length}</strong><span>Obstáculos / refutações</span></div>
+      <div class="kpi"><strong>${DATA.nodes.filter(n => n.layer === 'proposta').length}</strong><span>Alvos e propostas</span></div>
+      <div class="kpi"><strong>${DATA.nodes.filter(n => n.layer === 'externo').length}</strong><span>Leituras externas</span></div>
+      <div class="kpi"><strong>${inv.documents || DATA.documents.length}</strong><span>Docs Markdown indexados</span></div>
+      <div class="kpi"><strong>${inv.result_dirs || 0}</strong><span>Pastas em results/</span></div>
+    `;
+    $('inventory').innerHTML = `
+      <span><strong>${DATA.nodes.length}</strong> estudos curados em 4 níveis</span>
+      <span><strong>${(DATA.discrepancies || []).length}</strong> divergências resumo × nota</span>
+      <span><strong>${DATA.documents.length}</strong> documentos indexados</span>
+      <span><strong>${inv.tests || 0}</strong> suítes de teste · <strong>${inv.modules || 0}</strong> módulos Python</span>
+      <span>Retrato de ${esc(DATA.snapshot)}</span>
+    `;
+
+    renderDiscrepancies();
+    renderStudies();
+    renderLibrary();
+    draw();
+  </script>
+</body>
+</html>

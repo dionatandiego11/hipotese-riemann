@@ -1,0 +1,13 @@
+{
+  "protocol_version": "ctrl-dirichlet-v1",
+  "config_sha256": "b51f78a1afb3b07f8405111ced067126c3d623a3fa391923e82fe60231d93e1f",
+  "zeros_file": "results/etapa11_6_controles/dirichlet/completude/zeros_chi_m4_12000_completo.txt",
+  "zeros_sha256": "81fdfc0a37f3a9e4087eea1c2fd81ed5430b629d4edcdc2b3a08eeadc1fa81b8",
+  "script_sha256": {
+    "benchmark_dirichlet.py": "5f534613d8fd7b7441402e69218522e6ebc287550473220295741382e524b8fd",
+    "dirichlet_zeros.py": "65056bc2d2ad18495f3f0f95d6f78b4c8a9fdea5bd6314fadee36b33b010d4e6",
+    "instrumento_chi.py": "7b3ea0564fc3f7566b563c8e091969ae7c64fad8d7006cc279313ded20a3bc01",
+    "test_dirichlet.py": "864b087873bffc1db3af1bc9b75fcea0c8ac11fcdaa7e301e11c08769f498641"
+  },
+  "seconds": 1289.6869516689999
+}

@@ -1,0 +1,7 @@
+{
+  "blind_peaks_sha256": "43748f72fa976234819ce5b9e0783b4f2c9f23da86c221ab9608bd770dfbfab4",
+  "nulls_npz_sha256": "40f5f901144990f9cc6e6c73d4da543d19f91e7106c1cb499ced3e8fb645a003",
+  "frozen_before_arithmetic": true,
+  "n_candidates": 35,
+  "n_detected_primary": 32
+}

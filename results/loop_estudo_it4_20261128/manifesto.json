@@ -1,0 +1,19 @@
+{
+  "declaracao_sha256": "33fc6b5a080d36433c2af4e82f2730973768d6de478a10a0b81400b20a3ee73c",
+  "arquivos": {
+    "collatz/wirsching_mellin.py": "ea6586a44ad39c7e1a3d8349a8feb3b1ac9b8c713178c11b6899fa11b1cb990a",
+    "collatz/cost_residues.py": "6ca04ffbc75a29a55d172387e2d3ea7db38f3786abcc1794d68b0ddef5b7b899",
+    "tests/test_loop_estudo_it4_20261128.py": "e08c252108cb8aa2f713fc0cbe34ec3d6fcc8fbf53b797dd6378549cba69f111",
+    "docs/LOOP_ESTUDO_IT4_COLLATZ_DISCRETO_ZETA_20261128.md": "27013d33f91230fd0cbbbf0b908ed504c3a9074f8bad4549d47b13284873871c",
+    "results/loop_estudo_it4_20261128/executar.py": "d1519c9c0a76ab039153ffcb890d103d9b784ee86de50a7a25afe0b15bf66340"
+  },
+  "outputs": {
+    "pytest.log": "6cfee6194c810d1d888f113801b7f4407dbd50164d7589796f47f1c7a716fcaf",
+    "resultados.json": "46e8bcf7c76135c3ae306ed10bacfe4486ff3212216c1b53142b1e96d27fbd1f"
+  },
+  "tests_exit": 0,
+  "cpu_s": 2.547656738,
+  "wall_s": 2.729674036000688,
+  "cpu_limit_s": 30,
+  "precision": "Exact int / Float64 log-sum-exp / mpmath30"
+}

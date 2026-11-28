@@ -60,3 +60,7 @@ EXP26-2 passa a principal após H-004. A [ficha prévia](FICHA_EXP26_2_PREVIA.md
 ### Conta sintética EXP26-2 concluída
 
 [Relatório](../results/exp26_2_viabilidade_20260926/RELATORIO.md): sem critério de avanço satisfeito; parar B1 em k=6/30, inconclusivo em k=2/12. Não altera as prioridades mais recentes do ANDAMENTO (H-004 adiada; VN-1).
+
+## Comunicação sobre horizonte p-ádico — 27/11/2026
+
+[Nota de leitura e auditoria inicial](leituras/NOTA_USUARIO_HORIZONTE_PADICO_20261127.md): transcrição enviada pelo usuário, com procedência e dados originais pendentes. A conjectura de contagem e os dados alegados não foram verificados; a implicação para GLOBAL não segue da cota com erro subpolinomial apresentada.

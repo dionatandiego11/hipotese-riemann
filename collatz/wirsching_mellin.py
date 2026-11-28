@@ -50,3 +50,39 @@ def fourier_coefficient_zeta(n):
     zeta_factor = mp.zeta(s_n)
     phase_2 = mp.power(2, mp.mpc(0, tau_n))
     return - (phase_2 / log3) * gamma_factor * zeta_factor
+
+
+def smooth_asymptotic_with_small_s(s):
+    """Smooth background P0(s) plus exact small-s Mellin poles at w=-1,-2,-4.
+
+    Note that the s^3 term vanishes identically due to the trivial zero zeta(-2) = 0.
+    """
+    s = mp.mpf(s)
+    return smooth_background_P0(s) + s / 2 - (s**2) / 48 + (s**4) / 14400
+
+
+def discrete_scale_log_laplace(counts, level, s, high_precision=False):
+    """Compute P_L(s) = log(sum_k counts[k] exp(-k*s)) + level * log(1 - exp(-s)).
+
+    Recovers the finite-level scale product strictly from discrete integer counts.
+    """
+    if high_precision:
+        s_mp = mp.mpf(s)
+        t = mp.exp(-s_mp)
+        val = mp.mpf(0)
+        for c in reversed(counts):
+            val = val * t + c
+        return mp.log(val) + level * mp.log(-mp.expm1(-s_mp))
+
+    import numpy as np
+    if isinstance(counts, np.ndarray):
+        counts_f = counts
+    else:
+        counts_f = np.asarray([float(c) for c in counts], dtype=np.float64)
+    k_idx = np.arange(len(counts_f), dtype=np.float64)
+    s_f = float(s)
+    log_terms = np.log(counts_f) - k_idx * s_f
+    m = np.max(log_terms)
+    log_Q = m + np.log(np.sum(np.exp(log_terms - m)))
+    return float(log_Q + level * np.log(-np.expm1(-s_f)))
+

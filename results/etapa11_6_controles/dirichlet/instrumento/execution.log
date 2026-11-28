@@ -1,0 +1,8 @@
+2026-11-25 08:43:34,935 INFO [e01] nulo shuffle: limiar z=3.3310 (171.6 s)
+2026-11-25 08:45:11,029 INFO [e01] nulo gue: limiar z=3.3066 (96.1 s)
+2026-11-25 08:49:42,827 INFO [e02] nulo shuffle: limiar z=3.2894 (169.0 s)
+2026-11-25 08:51:13,369 INFO [e02] nulo gue: limiar z=3.4213 (90.5 s)
+2026-11-25 08:54:01,159 INFO [e03] nulo shuffle: limiar z=3.2852 (85.4 s)
+2026-11-25 08:55:23,866 INFO [e03] nulo gue: limiar z=3.3008 (82.7 s)
+2026-11-25 08:59:02,401 INFO [e04] nulo shuffle: limiar z=3.2859 (110.5 s)
+2026-11-25 09:00:27,918 INFO [e04] nulo gue: limiar z=3.3059 (85.5 s)

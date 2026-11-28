@@ -1,8 +1,15 @@
-# Estado atual do projeto — ponto de retomada (24/11/2026)
+# Estado atual do projeto — ponto de retomada (28/11/2026)
 
 Documento de entrada para quem retoma o trabalho (pessoa ou agente). Resume onde o projeto está, o que está congelado,
 quais regras seguir e qual é a próxima tarefa. Os detalhes ficam nos documentos citados; em conflito, eles prevalecem.
-Versão anterior (22/11/2026) no histórico do git.
+Versão anterior (24/11/2026) no histórico do git.
+
+## Loop de Estudo e Verificação — Iteração 4 (28/11/2026)
+
+**Contagens Discretas Finitas de Collatz e Modulação por $\zeta$:** [nota da iteração 4](LOOP_ESTUDO_IT4_COLLATZ_DISCRETO_ZETA_20261128.md).
+1. *Transição Combinatória [A / B]:* Conectado o polinômio discreto exato `cost_counts(L, K_max)` ao produto finito $P_L(s)$ com polos de Mellin em $w=-1, -2, -4$ (termo $s^3$ nulo pelo zero trivial $\zeta(-2)=0$). Para $s_0 = 0.002$, a oscilação de Fourier extraída dos inteiros finitos trava na assinatura de $\zeta(1 - 2\pi i / \log 3)$ assim que $2 \cdot 3^L s_0 \gtrsim 26$ ($L \ge 8$), atingindo erro relativo de **$3.27 \times 10^{-12}$** (11 dígitos significativos) em $L=10$.
+2. *Assimetria Modular [A / B]:* Em `generator_counts(5, 237)`, múltiplos de $3$ têm contagem nula e a assimetria ponderada por $e^{-ks}$ das unidades $1, 2 \pmod 3$ coincide exatamente com $\tanh(s/2)$ (erro $\le 5.74 \times 10^{-16}$).
+3. Três testes passaram em 0.51s, CPU 2.548s. Artefatos em `results/loop_estudo_it4_20261128/`. Próximo alvo: confinamento infravermelho no Hamiltoniano $H_{SR}$ ou auditoria analítica das constantes da redução de Alpöge.
 
 ## Loop de Estudo e Verificação — Iteração 3 (24/11/2026)
 

@@ -105,3 +105,7 @@ Complemento B27: domínio dos deslocamentos em Conrey–Snaith, p.6, Conj.2.1/Ob
 
 | B39 | Hughes–Pearce-Crump, arXiv:2509.07788v1 | [Nota](leituras/B39_HUGHES_PEARCE_CRUMP_2025.md), introdução/contexto | Momentos complexos não identificados com absolutos inversos. |
 | B40 | Hughes–Pearce-Crump, arXiv:2509.07792v1 | [Nota](leituras/B40_HUGHES_PEARCE_CRUMP_2025.md), introdução/§7 | Inteiros não negativos; usar estrutura geradora, sem transportar erros. |
+
+## Comunicação recebida — horizonte p-ádico, 27/11/2026
+
+[Transcrição recebida do usuário](leituras/NOTA_USUARIO_HORIZONTE_PADICO_20261127.md): ideias sobre sobrevivência de órbitas além do horizonte de dígitos, dimensão p-ádica e a conjectura E. **Autoria, URL, texto original, código e dados não identificados ou conferidos**; não é entrada bibliográfica verificada nem reivindicação de novidade. A nota registra que o erro permitido por E não demonstra GLOBAL, distingue queda real de queda por inclinação e marca como pendentes as definições e referências externas.
