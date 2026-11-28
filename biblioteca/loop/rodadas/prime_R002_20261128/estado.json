@@ -1,0 +1,269 @@
+{
+  "taskId": "team-e4b47068fa19",
+  "mode": "manual",
+  "status": "error",
+  "startedAt": 1795892623.93168,
+  "finishedAt": 1795892809.036532,
+  "selectedRoles": [
+    "analysis",
+    "reviewer"
+  ],
+  "children": [
+    {
+      "id": "sub-cc908a92",
+      "sessionName": "analysis-R002",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "label": "analysis-R002",
+      "status": "done",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-cc908a92",
+      "updatedAt": 1795892810.539833,
+      "firstSeenAt": 1795892678.8206139,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892678.8206658,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista não confirmou o encerramento solicitado (policy:model_not_allowed).",
+      "repliedSinceTask": false,
+      "activeSessionId": "875b1d9dba6a",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "toolUseCount": 14,
+      "answerPreview": "Now let me search for the Gaubert-Gunawardena sources - the 1999 HPL-BRIMS-99-08 report and the 2004 publication.",
+      "durationMs": 131791
+    },
+    {
+      "id": "sub-f847d0e2",
+      "sessionName": "analysis-R002-v2",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "label": "analysis-R002-v2",
+      "status": "error",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-f847d0e2",
+      "updatedAt": 1795892806.5824666,
+      "firstSeenAt": 1795892718.3548968,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892718.3549757,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista não confirmou o encerramento solicitado (policy:model_not_allowed).",
+      "repliedSinceTask": false,
+      "activeSessionId": "ee5ac0fb35ec",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "toolUseCount": 12
+    },
+    {
+      "id": "sub-75eb5ec9",
+      "sessionName": "analysis-R002-v3",
+      "model": "openrouter/google/gemma-4-31b-it:free",
+      "label": "analysis-R002-v3",
+      "status": "done",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-75eb5ec9",
+      "updatedAt": 1795892757.2631671,
+      "firstSeenAt": 1795892730.4082782,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892730.408353,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista iniciou com um modelo fora da configuração do papel.",
+      "repliedSinceTask": false,
+      "activeSessionId": "866eb739d7bd",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "durationMs": 25401,
+      "recap": ""
+    },
+    {
+      "id": "sub-853fd90e",
+      "sessionName": "analysis-R002-v4",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "label": "analysis-R002-v4",
+      "status": "running",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-853fd90e",
+      "updatedAt": 1795892810.4218373,
+      "firstSeenAt": 1795892733.4674637,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892733.4675746,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista não confirmou o encerramento solicitado (policy:model_not_allowed).",
+      "repliedSinceTask": false,
+      "activeSessionId": "6c32c272b797",
+      "activity": {
+        "kind": "waiting"
+      },
+      "tokenCount": 25078,
+      "toolUseCount": 11
+    },
+    {
+      "id": "sub-9c7925a1",
+      "sessionName": "analysis-R002-v5",
+      "model": "openrouter/~google/gemini-flash-latest",
+      "label": "analysis-R002-v5",
+      "status": "done",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-9c7925a1",
+      "updatedAt": 1795892756.523253,
+      "firstSeenAt": 1795892738.9756367,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892738.9757626,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista iniciou com um modelo fora da configuração do papel.",
+      "repliedSinceTask": false,
+      "activeSessionId": "6ef249696b5a",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "durationMs": 15593,
+      "recap": ""
+    },
+    {
+      "id": "sub-3d43bdd8",
+      "sessionName": "analysis-R002-v6",
+      "model": "openrouter/~anthropic/claude-sonnet-latest",
+      "label": "analysis-R002-v6",
+      "status": "done",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-3d43bdd8",
+      "updatedAt": 1795892764.0229793,
+      "firstSeenAt": 1795892746.0167406,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892746.0169103,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista iniciou com um modelo fora da configuração do papel.",
+      "repliedSinceTask": false,
+      "activeSessionId": "bed1db8faf78",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "durationMs": 16030,
+      "recap": ""
+    },
+    {
+      "id": "sub-df2ee735",
+      "sessionName": "analysis-R002-v7",
+      "model": "openrouter/~anthropic/claude-sonnet-latest",
+      "label": "analysis-R002-v7",
+      "status": "done",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-df2ee735",
+      "updatedAt": 1795892773.1515367,
+      "firstSeenAt": 1795892754.928644,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892754.9288807,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista iniciou com um modelo fora da configuração do papel.",
+      "repliedSinceTask": false,
+      "activeSessionId": "a8b390483ab6",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "durationMs": 16252,
+      "recap": ""
+    },
+    {
+      "id": "sub-3d44d96a",
+      "sessionName": "analysis-R002-v8",
+      "model": "openrouter/~deepseek/deepseek-v4-flash-latest",
+      "label": "analysis-R002-v8",
+      "status": "running",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-3d44d96a",
+      "updatedAt": 1795892810.6591222,
+      "firstSeenAt": 1795892758.4605598,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892758.4607282,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista não confirmou o encerramento solicitado (policy:model_not_allowed).",
+      "repliedSinceTask": false,
+      "activeSessionId": "774360c5cbf2",
+      "activity": {
+        "kind": "writing"
+      }
+    },
+    {
+      "id": "sub-cdd4197c",
+      "sessionName": "analysis-R002-v9",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "label": "analysis-R002-v9",
+      "status": "error",
+      "sessionDir": "/home/dionatandiego11/.prime/agent/session-artifacts/01a2238a-da7c-75da-bfa9-6024bee5f7d9/sub-cdd4197c",
+      "updatedAt": 1795892806.9221387,
+      "firstSeenAt": 1795892762.1770847,
+      "role": "analysis",
+      "cancelRequested": true,
+      "cancelRequestedAt": 1795892762.1771784,
+      "terminationReason": "policy:model_not_allowed",
+      "error": "O especialista não confirmou o encerramento solicitado (policy:model_not_allowed).",
+      "repliedSinceTask": false,
+      "activeSessionId": "33d45e5460b2",
+      "activity": {
+        "kind": "writing"
+      },
+      "tokenCount": 0,
+      "toolUseCount": 2,
+      "answerPreview": "Now I have the local context. Let me search for the Gaubert-Gunawardena sources to distinguish the 1999 report from the 2004 publication."
+    }
+  ],
+  "summary": "O Supervisor não conseguiu concluir a chamada ao modelo.",
+  "failureReason": "O Supervisor não conseguiu concluir a chamada ao modelo.",
+  "policyViolations": [
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-cc908a92",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-f847d0e2",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-75eb5ec9",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-853fd90e",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-9c7925a1",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-3d43bdd8",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-df2ee735",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-3d44d96a",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    },
+    {
+      "code": "model_not_allowed",
+      "childId": "sub-cdd4197c",
+      "message": "O especialista iniciou com um modelo fora da configuração do papel."
+    }
+  ],
+  "attemptedModels": {},
+  "fallbackScheduledFor": [],
+  "reviewRequired": true,
+  "reviewSatisfied": null
+}

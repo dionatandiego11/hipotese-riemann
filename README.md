@@ -1,5 +1,12 @@
 # hipotese-riemann — espectroscopia inversa dos zeros da zeta
 
+## Navegação da pesquisa (28/11/2026)
+
+[Entrada por áreas e perguntas](PESQUISA.md) · [Dashboard](DASHBOARD.html) · [Biblioteca histórica dirigida](biblioteca/README.md) · [Plano de reorganização](organizacao/PLANO_REORGANIZACAO.md)
+
+A organização temática está implantada como navegação; a migração física dos artefatos históricos ainda depende da conferência de caminhos, manifestos e hashes.
+
+
 **English summary.** Reproducibility package for a computer-assisted, *conditional* certification of windowed inverse
 spectroscopy of Riemann zeta zeros. For the primary estimator of the frozen M4 pipeline (Hann window, conjugate-lobe
 band fit), cut (d₁, Δ) = (8, 2) and 30 blocks of 3,000 zeros (indices 10,001–100,000), interval-arithmetic bounds show

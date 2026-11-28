@@ -318,6 +318,45 @@
       .panel { animation: appear .18s ease; }
       @keyframes appear { from { opacity: .45; } to { opacity: 1; } }
     }
+
+/* Interface editorial: navegação persistente e leitura por camadas. */
+:root{--bg:#0c1118;--bg-soft:#111923;--panel:#151f2b;--panel-2:#1b2939;--line:#2a394a;--muted:#a8b9cb;--blue:#88cfff}
+body{background:radial-gradient(ellipse at 85% 0,rgba(61,102,146,.10),transparent 50%),var(--bg);font-size:16px;line-height:1.65}
+header{margin-left:248px;padding:34px 36px 26px;background:transparent;border-bottom:1px solid var(--line)}
+header h1{font-size:42px;letter-spacing:-.045em;margin:8px 0 4px;line-height:1.2}.heading-dot{color:var(--blue)}
+header>.muted{max-width:720px;margin:10px 0 0;font-size:16px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.13em}.page-context{font-size:14px;color:var(--blue);letter-spacing:.025em}
+nav[role=tablist]{position:fixed;left:0;top:0;bottom:0;width:248px;background:#101925;border-right:1px solid var(--line);padding:130px 16px 24px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;z-index:30}
+nav[role=tablist]::before{content:'◈  ATLAS / LAB';position:absolute;top:34px;left:26px;font-size:17px;font-weight:750;letter-spacing:.08em;color:var(--text)}
+nav[role=tablist]::after{content:'CADERNO DE PESQUISA • LOCAL';position:absolute;bottom:26px;left:22px;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+nav[role=tablist] button{position:relative;min-height:48px;text-align:left;padding:12px 14px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:14px;border-radius:9px;flex:none}
+nav[role=tablist] button:hover{background:#1b2a3b;color:var(--text)}nav[role=tablist] button[aria-selected=true]{background:#22364b;border:1px solid #3d607e;color:#d4eeff;font-weight:650;box-shadow:inset 3px 0 #88cfff}
+main{margin-left:248px;padding:28px 36px;max-width:1800px}footer{margin-left:248px;padding:24px 36px;border-top:1px solid var(--line)}
+.card{background:linear-gradient(145deg,#172332,#141e2a);border-color:#2a3b4e;border-radius:16px;padding:25px;box-shadow:0 8px 30px #00000010}
+.card.focus{background:radial-gradient(ellipse at 100% 0,rgba(121,102,190,.12),transparent 65%),#162232;border:1px solid #4d4b72;border-top:3px solid #b9a3f0}
+.card h2{margin:14px 0 20px;font-size:27px;letter-spacing:-.025em}.card h3{font-size:18px;letter-spacing:-.015em}.hero{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:22px}.hero>.card>p{max-width:76ch}
+h2{font-size:23px;letter-spacing:-.02em;margin-top:32px}.badge{font-size:12px;letter-spacing:.015em;padding:4px 10px;border-radius:6px;font-weight:550}
+.actions{gap:8px;margin-top:20px}.btn-sm,.ev-link{font-size:14px;padding:8px 12px;border-radius:8px}.ev-link{text-decoration:none}.btn-sm:hover,.ev-link:hover{background:#253b50}
+button.primary{background:#a5d9ff;color:#101e2b;border-color:#a5d9ff;box-shadow:0 3px 12px #0002}button.primary:hover{background:#c1e5ff;color:#101e2b}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kpi{background:#101b28;border:1px solid #2c4056;border-radius:10px;padding:16px 12px}.kpi strong{font-size:29px;font-weight:650;letter-spacing:-.04em;margin-bottom:6px}.kpi span{font-size:12px;line-height:1.45;display:block}
+.steps{gap:14px;counter-reset:trail}.step{background:#121e2b;border:1px solid #2b3e51;padding:22px;border-radius:12px;position:relative}.step:not(:last-child)::after{content:'';position:absolute;right:-15px;top:36px;width:14px;border-top:1px solid #617f9d}.number{color:#7bbada;font-size:27px;font-weight:500}.step b{font-size:16px;margin:14px 0 10px}.step p{color:#b8c8d9;font-size:15px}.step small{font-size:14px}
+.warning{background:#1c242d;border-left:3px solid #d9b576}.danger{border-left:3px solid #e890a3}.grid{gap:20px}.list{gap:16px}.study{padding:26px}.study h3{font-size:21px;margin:7px 0 12px}.study p{max-width:95ch;color:#b9c9d9}
+.controls{background:#121e2b;padding:16px;border:1px solid var(--line);border-radius:12px;gap:12px;margin:22px 0}input,select{min-height:44px;background:#0e1925;border-color:#344c64}input[type=search]{background:#0d1723}select{max-width:100%}.controls label{font-size:14px}.doc-card{padding:20px 24px}.doc-top>a{font-size:17px;font-weight:600;text-decoration:none}.doc-path{font-size:13px}.doc-card p{color:var(--muted)}
+.mapviewport{height:680px;background-color:#0d1722;background-image:radial-gradient(#31465a 1px,transparent 1px);background-size:24px 24px}.inspector{max-height:680px;background:#162230;position:sticky;top:20px}.legend{font-size:14px;background:transparent;border:none;padding:8px 0}.maplayout{grid-template-columns:minmax(0,1fr) 340px}.inspector h3{font-size:22px}.inspector section{padding-top:18px;margin-top:18px}.disc-box{padding:20px}.disc-card h3{font-size:21px}small{font-size:14px}
+@media(min-width:1750px){header,main,footer{padding-left:52px;padding-right:52px}}
+@media(max-width:1250px){.hero{grid-template-columns:1fr}.maplayout{grid-template-columns:1fr}.inspector{position:static;max-height:none}.steps{grid-template-columns:1fr 1fr}.step:nth-child(2)::after{display:none}}
+@media(max-width:850px){header,main,footer{margin-left:0}header{padding:26px 20px 0}header h1{font-size:34px}nav[role=tablist]{position:static;width:auto;flex-direction:row;overflow-x:auto;white-space:nowrap;padding:20px 0 12px;background:transparent;border:0;margin-bottom:0}nav[role=tablist]::before,nav[role=tablist]::after{display:none}nav[role=tablist] button{flex:0 0 auto;min-height:44px}main{padding:22px 20px}footer{padding:22px 20px}.hero{gap:16px}.mapviewport{height:520px}}
+@media(max-width:540px){.card{padding:20px}.card h2{font-size:23px}.steps,.split{grid-template-columns:1fr}.step::after{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi{padding:13px 9px}.kpi strong{font-size:25px}.kpi span{font-size:11px}.controls{padding:12px}.controls input[type=search]{min-width:0;width:100%;flex-basis:100%}.controls>label{width:100%}.controls select{width:100%}.actions>*{max-width:100%}.study{grid-template-columns:1fr}.maplayout{min-width:0}.disc-cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Mapa em largura total; detalhes opcionais abaixo do grafo. */
+.maplayout{grid-template-columns:minmax(0,1fr)}
+.map-study-details{margin-top:4px;min-width:0}
+.map-study-details>summary{padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);font-size:15px}
+.map-study-details .inspector{position:static;max-height:none;margin-top:12px}
+
+.mapviewport{display:block;height:auto;min-height:240px;overflow:auto;padding:5px}
+.mapviewport:has(svg[width]){align-items:flex-start;justify-content:flex-start}
   </style>
 </head>
 <body>
@@ -325,8 +364,8 @@
 
   <header>
     <div class="eyebrow">Atlas da investigação · retrato local de <span id="hdr-snapshot">28/11/2026</span></div>
-    <h1>O que está sustentado, onde estão os obstáculos<br>e qual é o próximo alvo.</h1>
-    <p class="muted">Navegação estruturada entre <strong>resultados no escopo</strong>, <strong>modelos falsificados e erratas</strong>, <strong>propostas abertas</strong> e <strong>leituras externas</strong> — sem misturar níveis epistêmicos.</p>
+    <h1>Atlas da pesquisa<span class="heading-dot">.</span></h1><div class="page-context">Riemann / Collatz / Operadores</div>
+    <p class="muted">Acompanhe as evidências, entenda os obstáculos e encontre o próximo alvo matemático.</p>
     <nav aria-label="Seções do painel" role="tablist">
       <button role="tab" id="tabbtn-direction" aria-controls="direction" aria-selected="true" data-view="direction">Direção recomendada</button>
       <button role="tab" id="tabbtn-map" aria-controls="map" aria-selected="false" data-view="map">Mapa estratificado</button>
@@ -337,6 +376,7 @@
   </header>
 
   <main id="main-content" tabindex="-1">
+<div class="actions" style="margin:0 0 20px"><a class="ev-link" href="PESQUISA.md">Entrar por área de pesquisa</a><a class="ev-link" href="biblioteca/README.md">Biblioteca histórica</a><a class="ev-link" href="biblioteca/loop/PROTOCOLO.md">Loop de literatura</a><a class="ev-link" href="organizacao/PLANO_REORGANIZACAO.md">Reorganização e migração</a></div>
     <!-- ABA 1: DIREÇÃO RECOMENDADA (TELA INICIAL) -->
     <section id="direction" class="panel" role="tabpanel" aria-labelledby="tabbtn-direction">
       <div class="hero">
@@ -492,14 +532,14 @@
         <span class="legend-item"><span class="dot" style="background:var(--red)"></span>Nível 2: Obstáculo / Refutação</span>
         <span class="legend-item"><span class="dot" style="background:var(--violet)"></span>Nível 3: Proposta / Alvo</span>
         <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Nível 4: Leitura externa</span>
-        <span class="muted">· Setas: linha contínua = relação interna / alvo / refutação; tracejada = entrada externa ou condicional. Arraste para rolar.</span>
+        <span class="muted">· Setas: linha contínua = relação interna / alvo / refutação; tracejada = entrada externa ou condicional. Mapa inteiro encaixado na área disponível. Use + para ampliar; Encaixar restaura a visão completa.</span>
       </div>
 
       <div class="maplayout">
         <div class="mapviewport" id="map-viewport" tabindex="0" aria-label="Área rolável do mapa estratificado de estudos">
           <svg id="graph" width="1680" height="1140" viewBox="0 0 1680 1140" role="img" aria-label="Grafo estratificado dos estudos do projeto"></svg>
         </div>
-        <aside id="inspector" class="card inspector" aria-live="polite"></aside>
+        <details class="map-study-details"><summary>Consultar detalhes do estudo selecionado</summary><div id="inspector" class="card inspector" aria-live="polite"></div></details>
       </div>
     </section>
 
@@ -811,10 +851,16 @@
       const svgW = padLeft + Math.max(5, maxCols) * gapX + 30;
       const svgH = Math.max(400, currentY + 20);
       const svg = $('graph');
-      svg.setAttribute('width', String(svgW));
-      svg.setAttribute('height', String(svgH));
+      const viewport = $('map-viewport');
+      const fitScale = (viewport.clientWidth - 12) / svgW;
+      const scale = Math.max(0.05, fitScale) * mapZoom;
+      svg.setAttribute('width', String(svgW * scale));
+      svg.setAttribute('height', String(svgH * scale));
       svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
-      svg.style.transform = `scale(${mapZoom})`;
+      svg.style.transform = 'none';
+      viewport.style.height = `${Math.ceil(svgH * Math.max(0.05, fitScale) + 12)}px`;
+      $('zoom-reset').textContent = mapZoom === 1 ? 'Encaixar' : `${Math.round(mapZoom * 100)}%`;
+      if (mapZoom === 1) { viewport.scrollLeft = 0; viewport.scrollTop = 0; }
 
       let html = `
         <defs>
@@ -897,13 +943,15 @@
     }
 
     $('map-select').innerHTML = DATA.nodes.map(n => `<option value="${esc(n.id)}">[${esc(layerMap[n.layer].short)}] ${esc(n.title)}</option>`).join('');
-    $('map-select').onchange = e => { selected = e.target.value; draw(); };
+    $('map-select').onchange = e => openStudy(e.target.value);
     $('map-layout').onchange = draw;
     $('map-track').onchange = draw;
     $('map-layer').onchange = draw;
     $('zoom-out').onclick = () => { mapZoom = Math.max(0.65, +(mapZoom - 0.15).toFixed(2)); $('zoom-reset').textContent = `${Math.round(mapZoom * 100)}%`; draw(); };
     $('zoom-in').onclick = () => { mapZoom = Math.min(1.45, +(mapZoom + 0.15).toFixed(2)); $('zoom-reset').textContent = `${Math.round(mapZoom * 100)}%`; draw(); };
-    $('zoom-reset').onclick = () => { mapZoom = 1.0; $('zoom-reset').textContent = '100%'; draw(); };
+    $('zoom-reset').onclick = () => { mapZoom = 1.0; $('zoom-reset').textContent = 'Encaixar'; draw(); };
+
+    new ResizeObserver(() => { if (!$('map').hidden) draw(); }).observe($('map-viewport'));
 
     // Drag to pan inside map viewport
     (function setupPan() {

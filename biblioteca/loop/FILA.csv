@@ -1,0 +1,8 @@
+id,prioridade,estado,obstaculo,busca,entrega,referencia
+L01,1,pendente,Potencial e custo,Gaubert–Gunawardena; Bellman; Perron–Frobenius não linear,Definir operador e verificar fechamento da resolução modular,biblioteca/loop/rodadas/R000_TRIAGEM.md
+L02,2,pendente,Tradução Wirsching,Fonte preliminar já arquivada; Elka,Identidade exata das contagens com limites cronológicos,teorias/SYRACUSE_LIMITE_CUSTO_20261025.md
+L03,3,pendente,Minorante uniforme,Doeblin–Fortet 1937 e sucessores,Separar mistura média e controle mínimo por classe,biblioteca/loop/rodadas/R000_TRIAGEM.md
+L04,4,pendente,Obstruções a potenciais,Controle de custo médio; grafos e ciclos,Condição necessária e alcance dos quocientes finitos,biblioteca/loop/PROTOCOLO.md
+L05,5,pendente,Especificidade Mellin,Produtos de dilatação; Mellin histórico e moderno,Isolar termo aritmético distinto da geometria de escala,docs/LOOP_ESTUDO_IT3_CONEXAO_COLLATZ_RIEMANN_20261124.md
+L06,6,pendente,Operadores físicos,Weyl; Stone; extensões autoadjuntas,Uma previsão e domínio não ajustados aos zeros,docs/DOMINIOS_OPERADORES_20261122.md
+L07,7,pendente,Zeta e transferência,Ruelle; determinantes e espaços funcionais,Verificar hipóteses que faltam ao operador Collatz,biblioteca/PLANO_LEITURA.md

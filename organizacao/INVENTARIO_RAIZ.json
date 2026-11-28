@@ -1,0 +1,86 @@
+{
+  "data": "2026-11-28",
+  "nota": "Inventário estrutural; não valida ciência nem hashes experimentais. Exclui .git, .venv e caches.",
+  "diretorios": [
+    {
+      "caminho": "Mass-Forms",
+      "arquivos": 1
+    },
+    {
+      "caminho": "archive",
+      "arquivos": 2221
+    },
+    {
+      "caminho": "biblioteca",
+      "arquivos": 1
+    },
+    {
+      "caminho": "collatz",
+      "arquivos": 52
+    },
+    {
+      "caminho": "configs",
+      "arquivos": 30
+    },
+    {
+      "caminho": "dashboard",
+      "arquivos": 2
+    },
+    {
+      "caminho": "data",
+      "arquivos": 17
+    },
+    {
+      "caminho": "deposito_zenodo_mn",
+      "arquivos": 5
+    },
+    {
+      "caminho": "dist",
+      "arquivos": 56
+    },
+    {
+      "caminho": "docs",
+      "arquivos": 45
+    },
+    {
+      "caminho": "hipoteses",
+      "arquivos": 78
+    },
+    {
+      "caminho": "independent",
+      "arquivos": 17
+    },
+    {
+      "caminho": "nota_momentos_negativos",
+      "arquivos": 3
+    },
+    {
+      "caminho": "organizacao",
+      "arquivos": 0
+    },
+    {
+      "caminho": "pesquisa",
+      "arquivos": 4
+    },
+    {
+      "caminho": "results",
+      "arquivos": 2285
+    },
+    {
+      "caminho": "scripts",
+      "arquivos": 1
+    },
+    {
+      "caminho": "src",
+      "arquivos": 62
+    },
+    {
+      "caminho": "teorias",
+      "arquivos": 26
+    },
+    {
+      "caminho": "tests",
+      "arquivos": 64
+    }
+  ]
+}

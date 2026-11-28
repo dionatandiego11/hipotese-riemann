@@ -1066,3 +1066,33 @@ Wirsching preliminar, páginas4–5, relido com hash conferido: o critério de d
 - Derivação A e verificação B em `generator_counts(5, 237)`: múltiplos de $3$ têm contagem identicamente nula; a assimetria relativa entre as unidades $1, 2 \pmod 3$ ponderada por $e^{-ks}$ coincide exatamente com $\tanh(s/2)$ (erro $\le 5.74 \times 10^{-16}$ em $s \in \{0.1, 0.02, 0.005\}$). Desvios máximos registrados para módulo $9$ e $27$.
 - Código `collatz/wirsching_mellin.py` estendido e testado em `tests/test_loop_estudo_it4_20261128.py`. Declaração SHA33fc6b5a... em `results/loop_estudo_it4_20261128/`. Runner `.venv/bin/python results/loop_estudo_it4_20261128/executar.py`: 3 testes passaram em 0.51s; CPU acumulada 2.547657s, teto 30s.
 - Próximo alvo: confinamento infravermelho no Hamiltoniano $H_{SR}$ (Opção B) e extensão do estudo de concentração na frente analítica de RH. Frentes `em execução`, sem commit ou push.
+
+
+## Organização temática e biblioteca dirigida — 28/11/2026
+
+Navegação implantada em `PESQUISA.md` e `pesquisa/` (Collatz, Riemann, física e pontes); catálogo de cinco acervos em `biblioteca/`, com plano de leitura histórica e ficha. Busca web localizou fonte primária Doeblin–Fortet (1937), ainda não lida nesta rodada. Não houve download integral de acervos, importação de código externo ou experimento científico. Migração física permanece pendente: caminhos congelados e originais preservados. Plano em `organizacao/PLANO_REORGANIZACAO.md`; inventário estrutural em JSON. README e Dashboard ligados à nova entrada.
+
+
+## Loop dirigido de literatura — 28/11/2026
+
+Criados protocolo, fila de sete alvos e instrução de retomada em `biblioteca/loop/`. R000 realizou triagem web e leitura parcial da introdução do relatório Gaubert–Gunawardena de 1999 (edição distinta da publicação de 2004), além de metadados Doeblin–Fortet (1937). Nenhuma aplicação teórica concluída. Próximo alvo L01: fechamento do operador de decisão na resolução modular e conferência das hipóteses. Revisão bibliográfica `em execução`; não existe tarefa automática em segundo plano. Biblioteca, pesquisa e organização incluídas no índice do Dashboard. Sem experimento científico.
+
+
+## Equipe para revisão de literatura — 28/11/2026
+
+Duas tarefas de leitura e formulação delegadas a subagentes desta sessão, sem experimentos. Revisão de minorantes registrada em `biblioteca/loop/rodadas/R001_REVISAO_PARALELA.md`. Instalação Prime Agent Studio OpenRouter localizada e README consultado; missão de uma rodada em `biblioteca/loop/equipe/`, sem alterar configuração ou iniciar chamadas externas. Cotas e gratuidade dependem de modelo/conta; não foram verificadas na conta. Acordo entre agentes não valida uma hipótese.
+
+
+## Modelos gratuitos do Studio — 28/11/2026
+
+Catálogo público OpenRouter consultado; quatro IDs com preço zero e ferramentas acrescentados à configuração pessoal do Prime Studio (ERNIE 5.5 Flash, Nemotron 3.5 Super VL, Particle-1 e Flint). Padrão Nemotron 3 Ultra e configurações anteriores preservados; backup privado local. Metadados públicos em `biblioteca/loop/equipe/MODELOS_20261128.json`. Nenhuma chamada de inferência nem tarefa externa iniciada; atribuição dos papéis e teste funcional pendentes.
+
+
+## R002 — rodada externa iniciada no Prime Studio — 28/11/2026
+
+Tarefa aceita pelo Studio em modo equipe manual; estado inicial `planning`, não conclusão. Supervisor Nemotron 3 Ultra, Analysis ERNIE 5.5 Flash e Reviewer Gemma 4 configurados gratuitos sem fallback; Coding desabilitado, todos canWrite=false. Sandbox habilitado; workspace separado com cinco notas copiadas e hashes em `biblioteca/loop/rodadas/prime_R002_20261128/manifesto.json`. Monitor local coleta eventos redigidos pelo Studio, estado e resultado; limite de parede 900s e cancelamento ao atingir o teto. A restrição de 12 consultas é instrução da missão, não contador externo certificado. Nenhuma hipótese validada por ter sido enviada à equipe. Consultar `estado.json`/`fim.json` para o estado real.
+
+
+## R002 — encerrada com falha operacional — 28/11/2026
+
+Monitor registrou erro em 186,8s; nove filhos tentados com divergências de modelo e cancelamentos não confirmados. Revisão acionou cancelamento da sessão; Studio confirmou running=false e busy=false. Aliases fora da seleção gratuita foram tentados: custo zero não demonstrado, faturamento não conferido. Sem resultado científico revisado. Loop externo suspenso até correção da admissão e encerramento de filhos. Registro: `biblioteca/loop/rodadas/prime_R002_20261128/RESULTADO.md`.

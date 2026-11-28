@@ -1,0 +1,6 @@
+id,area,url,natureza,direitos,pergunta_de_busca
+NUMDAM,matematica,https://archive.numdam.org/,"Acervo institucional de artigos, livros e seminários",Conferir as condições de cada item,"Contagens, operadores e probabilidades; buscar fontes primárias"
+GDZ,matematica_historica,https://gdz.sub.uni-goettingen.de/en/collection/mathematica?page=1,Coleção histórica matemática da SUB Göttingen,Conferir direitos do objeto digital,"Mellin, Perron, Frobenius, Hilbert e métodos espectrais"
+EULER,matematica_historica,https://scholarlycommons.pacific.edu/euler/,Euler Archive institucional,Conferir termos de cada tradução e digitalização,Produtos geradores e transformações; controlar especificidade
+EINSTEIN,fisica_historica,https://press.princeton.edu/collections/einstein-portal,Portal editorial de documentos e estudos,Conferir acesso e direitos por documento,Contexto físico; prioridade menor que teoria espectral para nossos alvos
+IHES_RUELLE,dinamica,https://www.ihes.fr/~ruelle/PUBLICATIONS/,Publicações em página institucional do autor,Verificar por obra,"Operadores de transferência, espaços e determinantes"

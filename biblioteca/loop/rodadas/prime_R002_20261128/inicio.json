@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "team": {
+    "taskId": "team-e4b47068fa19",
+    "mode": "manual",
+    "status": "planning",
+    "startedAt": 1795892623.93168,
+    "finishedAt": null,
+    "selectedRoles": [
+      "analysis",
+      "reviewer"
+    ],
+    "children": [],
+    "summary": "Supervisor analisando a tarefa.",
+    "failureReason": "",
+    "policyViolations": [],
+    "attemptedModels": {},
+    "fallbackScheduledFor": [],
+    "reviewRequired": true,
+    "reviewSatisfied": null
+  }
+}

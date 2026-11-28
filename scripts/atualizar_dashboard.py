@@ -64,7 +64,7 @@ def collect_documents() -> list[dict]:
     paths: list[tuple[str, Path]] = []
     for p in sorted(ROOT.glob("*.md")):
         paths.append(("raiz", p))
-    for folder in ("docs", "teorias", "hipoteses"):
+    for folder in ("docs", "teorias", "hipoteses", "biblioteca", "pesquisa", "organizacao"):
         for p in sorted((ROOT / folder).rglob("*.md")):
             paths.append((folder, p))
     results_dir = ROOT / "results"

@@ -1,0 +1,35 @@
+{
+  "state": "prepared",
+  "inputs": [
+    {
+      "path": "teorias/SYRACUSE_LIMITE_CUSTO_20261025.md",
+      "sha256": "daa99c9ead9e75b96ab5df285d4fb6cadec03767122280bbbe193c082e404435"
+    },
+    {
+      "path": "teorias/SYRACUSE_COBERTURA_CRITERIO_20261019.md",
+      "sha256": "562fd9f6854b4502c9e2f9b08df0f7b201dd80a13d19311e7c456b91153bf8a4"
+    },
+    {
+      "path": "biblioteca/loop/PROTOCOLO.md",
+      "sha256": "3f94d71e580b2e7429b81ac0ba7ceed274f98d1124231aaa3e8a6039fa1eb620"
+    },
+    {
+      "path": "biblioteca/loop/rodadas/R000_TRIAGEM.md",
+      "sha256": "7151ccea2f10dc6517f8bc07e29ea2d81cdc37face4bbca8e50dadf1af9adf7e"
+    },
+    {
+      "path": "biblioteca/loop/rodadas/R001_REVISAO_PARALELA.md",
+      "sha256": "86ea412e351567093b16c002ff1de3069d01b3f92aeaa2342922e250de2bfdc2"
+    }
+  ],
+  "workspace": "/home/dionatandiego11/Downloads/prime-agent-studio-openrouter/workspace/literatura_R002_20261128",
+  "models": {
+    "supervisor": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "analysis": "baidu/ernie-5.5-flash-preview:free",
+    "reviewer": "google/gemma-4-31b-it:free",
+    "coding": "recursive/flint-v1.0:free"
+  },
+  "wall_timeout_seconds": 900,
+  "permissions": "all roles canWrite=false; sandbox=true",
+  "note": "Modelo configurado não prova que especialista foi efetivamente iniciado."
+}
